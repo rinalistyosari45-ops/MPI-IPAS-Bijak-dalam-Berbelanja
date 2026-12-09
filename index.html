@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan di Pasar Pintar - IPAS Kelas 3 SD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sky: #e0f7fa;
+      --primary-green: #4ade80;
+      --dark-green: #16a34a;
+      --sunny-yellow: #facc15;
+      --bright-orange: #fb923c;
+      --soft-blue: #38bdf8;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #bae6fd 0%, #dcfce7 50%, #fef9c3 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Gaya Kartu & Tombol 3D Kartun */
+    .card-3d {
+      background: #ffffff;
+      border-radius: 24px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 0 rgba(14, 116, 144, 0.15), 0 16px 25px rgba(0, 0, 0, 0.08);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-3d {
+      border-radius: 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      position: relative;
+      top: 0;
+      cursor: pointer;
+    }
+
+    .btn-3d:active {
+      top: 4px;
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #15803d, 0 10px 15px rgba(22, 163, 74, 0.3);
+    }
+    .btn-green:active { box-shadow: 0 2px 0 #15803d; }
+
+    .btn-orange {
+      background: linear-gradient(180deg, #fb923c 0%, #f97316 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #c2410c, 0 10px 15px rgba(234, 88, 12, 0.3);
+    }
+    .btn-orange:active { box-shadow: 0 2px 0 #c2410c; }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #0369a1, 0 10px 15px rgba(2, 132, 199, 0.3);
+    }
+    .btn-blue:active { box-shadow: 0 2px 0 #0369a1; }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      color: #422006;
+      box-shadow: 0 6px 0 #a16207, 0 10px 15px rgba(202, 138, 4, 0.3);
+    }
+    .btn-yellow:active { box-shadow: 0 2px 0 #a16207; }
+
+    /* Animasi lembut */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .page-enter {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes starBurst {
+      0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+      70% { transform: scale(1.25) rotate(10deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .star-pop {
+      animation: starBurst 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Ilustrasi Uang Edukatif */
+    .rupiah-paper {
+      border-radius: 14px;
+      border: 3px solid rgba(255,255,255,0.85);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.12), inset 0 0 18px rgba(255,255,255,0.45);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+    .rupiah-paper:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .rupiah-coin {
+      border-radius: 9999px;
+      border: 4px dashed rgba(255,255,255,0.75);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15), inset 0 3px 8px rgba(255,255,255,0.6);
+      transition: transform 0.2s ease;
+    }
+    .rupiah-coin:hover {
+      transform: scale(1.06) rotate(4deg);
+    }
+
+    /* Print khusus LKPD */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #lkpd-printable, #lkpd-printable * {
+        visibility: visible;
+      }
+      #lkpd-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-10">
+
+  <!-- TOP NAVIGATION BAR (Muncul setelah halaman pembuka) -->
+  <header id="top-navbar" class="hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-sky-200 px-3 sm:px-6 py-2.5 shadow-sm">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Info Siswa & Judul -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white text-xl shadow">
+          🏪
+        </div>
+        <div>
+          <div class="font-display font-bold text-sm sm:text-base text-sky-800 leading-tight">PASAR PINTAR</div>
+          <div class="text-xs font-bold text-emerald-700">Halo, <span id="nav-student-name">Teman Pintar</span>! ⭐</div>
+        </div>
+      </div>
+
+      <!-- Kontrol Audio & Navigasi Cepat -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Kontrol Volume & BGM -->
+        <div class="flex items-center bg-sky-100 rounded-2xl px-2.5 py-1 border-2 border-sky-200 gap-1.5">
+          <button onclick="toggleBGM()" id="btn-bgm" title="Musik Latar Ceria" class="text-base sm:text-lg p-1 rounded-xl hover:bg-white transition">
+            🎵
+          </button>
+          <button onclick="toggleSound()" id="btn-sound" title="Suara Efek & Narasi" class="text-base sm:text-lg p-1 rounded-xl hover:bg-white transition">
+            🔊
+          </button>
+          <input id="volume-slider" type="range" min="0" max="1" step="0.1" value="0.8" onchange="setMasterVolume(this.value)" title="Atur Volume" class="w-12 sm:w-16 accent-sky-600 cursor-pointer hidden md:block">
+        </div>
+
+        <!-- Tombol Kembali -->
+        <button onclick="goBack()" id="btn-back" class="btn-3d btn-yellow px-3 py-1.5 text-xs sm:text-sm flex items-center gap-1">
+          <span>⬅️</span> <span class="hidden sm:inline">Kembali</span>
+        </button>
+
+        <!-- Tombol Menu Utama -->
+        <button onclick="navigateTo('menu')" class="btn-3d btn-blue px-3 py-1.5 text-xs sm:text-sm flex items-center gap-1">
+          <span>📋</span> <span class="hidden sm:inline">Menu</span>
+        </button>
+
+        <!-- Tombol Beranda -->
+        <button onclick="navigateTo('welcome')" class="btn-3d btn-green px-3 py-1.5 text-xs sm:text-sm flex items-center gap-1">
+          <span>🏠</span> <span class="hidden sm:inline">Beranda</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KOTAK PESAN / NOTIFIKASI RAMAH ANAK (Pengganti alert) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="card-3d max-w-md w-full p-6 text-center page-enter border-4 border-amber-300">
+      <div id="modal-emoji" class="text-6xl mb-3 animate-bounce">🌟</div>
+      <h3 id="modal-title" class="font-display text-2xl font-bold text-sky-800 mb-2">Hebat Sekali!</h3>
+      <p id="modal-message" class="text-slate-600 font-semibold text-base mb-5 leading-relaxed">Pesan di sini.</p>
+      <button onclick="closeModal()" class="btn-3d btn-green px-8 py-3 text-lg w-full">Oke, Lanjut! 👍</button>
+    </div>
+  </div>
+
+  <!-- KONTENER UTAMA APLIKASI -->
+  <main id="app-container" class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- ==================== 1. HALAMAN PEMBUKA (BERANDA) ==================== -->
+    <section id="page-welcome" class="page-enter">
+      <div class="card-3d p-5 sm:p-8 bg-gradient-to-b from-sky-50 via-white to-emerald-50 border-4 border-white relative overflow-hidden">
+        <!-- Dekorasi Awan & Matahari -->
+        <div class="flex justify-between items-center mb-2">
+          <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-full border-2 border-amber-300">
+            🏫 SDN 1 BULOK • IPAS KELAS 3 SD
+          </span>
+          <button onclick="playWelcomeAudio()" class="btn-3d btn-orange px-3.5 py-1.5 text-xs sm:text-sm flex items-center gap-1.5">
+            <span>🔊</span> Dengar Sambutan
+          </button>
+        </div>
+
+        <!-- Judul Utama -->
+        <div class="text-center mt-2 mb-5">
+          <div class="inline-block bg-emerald-500 text-white font-display font-bold text-xs sm:text-sm px-4 py-1 rounded-full shadow mb-2 tracking-wide">
+            MEDIA PEMBELAJARAN INTERAKTIF
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-sky-600 to-orange-500 drop-shadow-sm leading-tight">
+            PETUALANGAN DI PASAR PINTAR
+          </h1>
+          <p class="font-display text-lg sm:text-2xl font-bold text-orange-600 mt-2">
+            Bijak dalam Berbelanja: Mengenal Uang 💰
+          </p>
+        </div>
+
+        <!-- Ilustrasi Pasar Tradisional 3D Kartun & Karakter Bimo dan Siti -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-4">
+          <!-- Karakter Bimo -->
+          <div class="lg:col-span-3 flex flex-col items-center order-2 lg:order-1">
+            <div class="bg-sky-100/90 border-4 border-sky-300 rounded-3xl p-4 text-center shadow-md w-full max-w-xs animate-float">
+              <!-- SVG Karakter 3D Kartun Bimo -->
+              <svg viewBox="0 0 140 150" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto drop-shadow">
+                <defs>
+                  <radialGradient id="skinBimo" cx="40%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#fde68a"/>
+                    <stop offset="100%" stop-color="#f59e0b"/>
+                  </radialGradient>
+                  <linearGradient id="shirtBimo" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#0284c7"/>
+                  </linearGradient>
+                </defs>
+                <!-- Badan Seragam SD -->
+                <path d="M35 140 C35 105, 105 105, 105 140 Z" fill="url(#shirtBimo)"/>
+                <path d="M55 106 L70 124 L85 106 Z" fill="#ffffff"/>
+                <path d="M67 114 L73 114 L75 138 L65 138 Z" fill="#dc2626"/>
+                <!-- Kepala -->
+                <circle cx="70" cy="68" r="34" fill="url(#skinBimo)"/>
+                <!-- Rambut & Topi SD Merah -->
+                <path d="M36 60 C36 32, 104 32, 104 60 C95 48, 45 48, 36 60 Z" fill="#1e293b"/>
+                <path d="M38 48 C38 25, 102 25, 102 48 Z" fill="#ef4444"/>
+                <rect x="65" y="42" width="48" height="8" rx="4" fill="#dc2626"/>
+                <!-- Mata & Senyum Ceria -->
+                <circle cx="58" cy="68" r="4.5" fill="#1e293b"/>
+                <circle cx="82" cy="68" r="4.5" fill="#1e293b"/>
+                <circle cx="59.5" cy="66.5" r="1.5" fill="#ffffff"/>
+                <circle cx="83.5" cy="66.5" r="1.5" fill="#ffffff"/>
+                <circle cx="49" cy="76" r="5" fill="#fb7185" opacity="0.5"/>
+                <circle cx="91" cy="76" r="5" fill="#fb7185" opacity="0.5"/>
+                <path d="M58 80 Q70 92 82 80" stroke="#7c2d12" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              </svg>
+              <span class="inline-block bg-sky-600 text-white font-display font-bold px-4 py-1 rounded-full text-sm mt-1">👦 BIMO</span>
+              <p class="text-xs font-bold text-sky-900 mt-1.5">"Hai! Aku Bimo, siap menemanimu berhitung dan belanja hemat!"</p>
+            </div>
+          </div>
+
+          <!-- Ilustrasi Tengah: Pasar Pintar -->
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="bg-gradient-to-b from-sky-200 to-emerald-100 rounded-3xl p-4 sm:p-6 border-4 border-amber-300 shadow-inner text-center">
+              <!-- SVG Pasar Tradisional Ceria -->
+              <svg viewBox="0 0 360 175" class="w-full max-w-md mx-auto drop-shadow-md">
+                <!-- Matahari & Awan -->
+                <circle cx="45" cy="35" r="20" fill="#facc15"/>
+                <ellipse cx="290" cy="30" rx="28" ry="12" fill="#ffffff" opacity="0.9"/>
+                <ellipse cx="312" cy="34" rx="20" ry="10" fill="#ffffff" opacity="0.9"/>
+                <!-- Atap Kios Pasar -->
+                <path d="M40 75 L320 75 L300 45 L60 45 Z" fill="#f97316"/>
+                <!-- Kanopi Belang Merah Putih / Kuning Hijau -->
+                <path d="M35 75 Q55 95 75 75 Q95 95 115 75 Q135 95 155 75 Q175 95 195 75 Q215 95 235 75 Q255 95 275 75 Q295 95 325 75 L325 65 L35 65 Z" fill="#facc15"/>
+                <!-- Papan Nama Pasar -->
+                <rect x="105" y="25" width="150" height="28" rx="10" fill="#16a34a" stroke="#ffffff" stroke-width="3"/>
+                <text x="180" y="44" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="bold" font-size="14">PASAR PINTAR</text>
+                <!-- Dinding & Meja Dagangan -->
+                <rect x="55" y="82" width="250" height="75" rx="8" fill="#fef3c7"/>
+                <rect x="45" y="125" width="270" height="35" rx="10" fill="#d97706"/>
+                <!-- Keranjang Buah & Sayur -->
+                <circle cx="95" cy="115" r="14" fill="#ef4444"/>
+                <circle cx="115" cy="115" r="14" fill="#22c55e"/>
+                <circle cx="135" cy="115" r="14" fill="#facc15"/>
+                <!-- Buku & Alat Tulis -->
+                <rect x="175" y="102" width="28" height="22" rx="4" fill="#38bdf8"/>
+                <rect x="210" y="102" width="28" height="22" rx="4" fill="#fb923c"/>
+                <!-- Koin Rupiah Melayang -->
+                <circle cx="275" cy="108" r="16" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
+                <text x="275" y="113" text-anchor="middle" fill="#854d0e" font-weight="bold" font-size="11">Rp</text>
+              </svg>
+
+              <!-- Kotak Dialog Sambutan -->
+              <div class="bg-white/95 rounded-2xl p-3.5 mt-3 border-2 border-emerald-300 text-left shadow-sm">
+                <p class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed">
+                  💬 <span class="text-emerald-700">Bimo & Siti:</span> "Halo teman-teman! Selamat datang di Pasar Pintar. Bersama Bimo dan Siti, kita akan belajar mengenal uang dan menjadi pembeli yang cerdas. Yuk, mulai petualangan kita!"
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Karakter Siti -->
+          <div class="lg:col-span-3 flex flex-col items-center order-3">
+            <div class="bg-amber-100/90 border-4 border-amber-300 rounded-3xl p-4 text-center shadow-md w-full max-w-xs animate-float" style="animation-delay: 0.8s;">
+              <!-- SVG Karakter 3D Kartun Siti -->
+              <svg viewBox="0 0 140 150" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto drop-shadow">
+                <defs>
+                  <radialGradient id="skinSiti" cx="40%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#fef3c7"/>
+                    <stop offset="100%" stop-color="#fbbf24"/>
+                  </radialGradient>
+                  <linearGradient id="hijabSiti" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#e2e8f0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Badan Seragam Merah Putih -->
+                <path d="M32 140 C32 102, 108 102, 108 140 Z" fill="#ef4444"/>
+                <!-- Kerudung Putih -->
+                <path d="M32 70 C32 28, 108 28, 108 70 C108 105, 92 122, 70 122 C48 122, 32 105, 32 70 Z" fill="url(#hijabSiti)" stroke="#cbd5e1" stroke-width="2"/>
+                <!-- Wajah -->
+                <circle cx="70" cy="68" r="29" fill="url(#skinSiti)"/>
+                <!-- Pita Lucu di Kerudung -->
+                <circle cx="96" cy="44" r="6" fill="#fb923c"/>
+                <!-- Mata & Senyum Ramah -->
+                <circle cx="59" cy="67" r="4.2" fill="#1e293b"/>
+                <circle cx="81" cy="67" r="4.2" fill="#1e293b"/>
+                <circle cx="60.5" cy="65.5" r="1.5" fill="#ffffff"/>
+                <circle cx="82.5" cy="65.5" r="1.5" fill="#ffffff"/>
+                <circle cx="50" cy="75" r="4.8" fill="#fb7185" opacity="0.5"/>
+                <circle cx="90" cy="75" r="4.8" fill="#fb7185" opacity="0.5"/>
+                <path d="M59 79 Q70 90 81 79" stroke="#7c2d12" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              </svg>
+              <span class="inline-block bg-orange-500 text-white font-display font-bold px-4 py-1 rounded-full text-sm mt-1">👧 SITI</span>
+              <p class="text-xs font-bold text-amber-900 mt-1.5">"Halo! Aku Siti, ayo belajar membedakan kebutuhan dan keinginan!"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Input Nama Siswa & Tombol Mulai Belajar -->
+        <div class="max-w-lg mx-auto mt-4 bg-white p-5 rounded-3xl border-4 border-sky-200 shadow-md">
+          <label for="student-name-input" class="block font-display font-bold text-base sm:text-lg text-sky-900 mb-2 text-center">
+            ✏️ Tulis Nama Panggilanmu Sebelum Masuk Pasar:
+          </label>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="student-name-input"
+              type="text"
+              maxlength="25"
+              placeholder="Contoh: Adi, Putri, Rizky..."
+              class="flex-1 px-4 py-3.5 rounded-2xl border-3 border-sky-300 bg-sky-50 text-slate-800 font-bold text-base sm:text-lg focus:outline-none focus:border-emerald-500 text-center sm:text-left"
+            />
+            <button onclick="startLearning()" class="btn-3d btn-green px-6 py-3.5 text-lg sm:text-xl flex items-center justify-center gap-2 whitespace-nowrap">
+              <span>🚀</span> MULAI BELAJAR
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MENU UTAMA (8 KARTU BESAR) ==================== -->
+    <section id="page-menu" class="hidden page-enter">
+      <!-- Banner Pemandu -->
+      <div class="card-3d p-4 sm:p-5 mb-6 bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="text-4xl sm:text-5xl bg-white/20 p-3 rounded-2xl">👦👧</div>
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold">
+              Selamat Datang, <span id="menu-student-name" class="underline decoration-amber-300">Sahabat</span>!
+            </h2>
+            <p class="text-xs sm:text-sm font-semibold text-emerald-50">
+              Pilih salah satu kegiatan seru di Pasar Pintar hari ini!
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-2xl font-display font-bold text-sm">
+          <span>⭐ Bintang Terkumpul:</span>
+          <span id="total-stars-badge" class="bg-amber-300 text-amber-950 px-3 py-0.5 rounded-full text-base">0</span>
+        </div>
+      </div>
+
+      <!-- Grid 8 Kartu Menu Utama -->
+      <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
+        <!-- 1. MATERI -->
+        <button onclick="navigateTo('materi')" class="card-3d p-5 text-center hover:scale-105 bg-gradient-to-b from-white to-emerald-50 border-b-8 border-emerald-400 flex flex-col items-center justify-between group">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-emerald-100 flex items-center justify-center text-4xl sm:text-5xl mb-3 group-hover:rotate-6 transition">
+            📚
+          </div>
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-emerald-800">1. MATERI</h3>
+            <p class="text-xs font-bold text-slate-500 mt-1">Belajar Mengenal Uang & Hemat</p>
+          </div>
+        </button>
+
+        <!-- 2. SIMULASI -->
+        <button onclick="navigateTo('simulasi')" class="card-3d p-5 text-center hover:scale-105 bg-gradient-to-b from-white to-sky-50 border-b-8 border-sky-400 flex flex-col items-center justify-between group">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-sky-100 flex items-center justify-center text-4xl sm:text-5xl mb-3 group-hover:rotate-6 transition">
+            🛒
+          </div>
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-sky-800">2. SIMULASI</h3>
+            <p class="text-xs font-bold text-slate-500 mt-1">Belanja Virtual di Pasar Pintar</p>
+          </div>
+        </button>
+
+        <!-- 3. PRAKTIKUM -->
+        <button onclick="navigateTo('praktikum')" class="card-3d p-5 text-center hover:scale-105 bg-gradient-to-b from-white to-amber-50 border-b-8 border-amber-400 flex flex-col items-center justify-between group">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-amber-100 flex items-center justify-center text-4xl sm:text-5xl mb-3 group-hover:rotate-6 transition">
+            🔍
+          </div>
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-amber-800">3. PRAKTIKUM</h3>
+            <p class="text-xs font-bold text-slate-500 mt-1">Detektif Uang Rupiah</p>
+          </div>
+        </button>
+
+        <!-- 4. GAME -->
+        <button onclick="navigateTo('game')" class="card-3d p-5 text-center hover:scale-105 bg-gradient-to-b from-white to-orange-50 border-b-8 border-orange-400 flex flex-col items-center justify-between group">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-orange-100 flex items-center justify-center text-4xl sm:text-5xl mb-3 group-hover:rotate-6 transition">
+            🎮
+          </div>
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-orange-800">4. GAME</h3>
+            <p class="text-xs font-bold text-slate-500 mt-1">3 Permainan Seru Berbelanja</p>
+          </div>
+        </button>
+
+        <!-- 5. LKPD -->
+        <button onclick="navigateTo('lkpd')" class="card-3d p-5 text-center hover:scale-105 bg-gradient-to-b from-white to-teal-50 border-b-8 border-teal-400 flex flex-col items-center justify-between group">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-teal-100 flex items-center justify-center text-4xl sm:text-5xl mb-3 group-hover:rotate-6 transition">
+            📝
+          </div>
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-teal-800">5. LKPD</h3>
+            <p class="text-xs font-bold text-slate-500 mt-1">Lembar Kerja Peserta Didik</p>
+          </div>
+        </button>
+
+        <!-- 6. EVALUASI -->
+        <button onclick="navigateTo('evaluasi')" class="card-3d p-5 text-center hover:scale-105 bg-gradient-to-b from-white to-rose-50 border-b-8 border-rose-400 flex flex-col items-center justify-between group">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-rose-100 flex items-center justify-center text-4xl sm:text-5xl mb-3 group-hover:rotate-6 transition">
+            🏆
+          </div>
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-rose-800">6. EVALUASI</h3>
+            <p class="text-xs font-bold text-slate-500 mt-1">Uji Kemampuan & Sertifikat</p>
+          </div>
+        </button>
+
+        <!-- 7. PENGEMBANG -->
+        <button onclick="navigateTo('pengembang')" class="card-3d p-5 text-center hover:scale-105 bg-gradient-to-b from-white to-indigo-50 border-b-8 border-indigo-400 flex flex-col items-center justify-between group">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-indigo-100 flex items-center justify-center text-4xl sm:text-5xl mb-3 group-hover:rotate-6 transition">
+            👩‍🏫
+          </div>
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-indigo-800">7. PENGEMBANG</h3>
+            <p class="text-xs font-bold text-slate-500 mt-1">Profil Guru & Info Media</p>
+          </div>
+        </button>
+
+        <!-- 8. BERANDA -->
+        <button onclick="navigateTo('welcome')" class="card-3d p-5 text-center hover:scale-105 bg-gradient-to-b from-white to-lime-50 border-b-8 border-lime-500 flex flex-col items-center justify-between group">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-lime-100 flex items-center justify-center text-4xl sm:text-5xl mb-3 group-hover:rotate-6 transition">
+            🏠
+          </div>
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-lime-800">8. BERANDA</h3>
+            <p class="text-xs font-bold text-slate-500 mt-1">Kembali ke Halaman Depan</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MENU MATERI ==================== -->
+    <section id="page-materi" class="hidden page-enter">
+      <div class="card-3d p-5 sm:p-8">
+        <!-- Header Materi -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-emerald-100 pb-4 mb-5">
+          <div>
+            <span class="bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-1 rounded-full">
+              MATERI BELAJAR • SLIDE <span id="materi-step-num">1</span> DARI 8
+            </span>
+            <h2 id="materi-title" class="font-display text-2xl sm:text-3xl font-bold text-emerald-800 mt-1">
+              1. Pengertian Uang
+            </h2>
+          </div>
+          <button onclick="readCurrentMateri()" class="btn-3d btn-orange px-4 py-2.5 text-sm sm:text-base flex items-center gap-2">
+            <span>🔊</span> DENGARKAN MATERI
+          </button>
+        </div>
+
+        <!-- Progress Bar Slide Materi -->
+        <div class="w-full bg-slate-100 h-3.5 rounded-full overflow-hidden mb-6 border border-slate-200">
+          <div id="materi-progress-bar" class="bg-gradient-to-r from-emerald-400 to-sky-500 h-full transition-all duration-300" style="width: 12.5%"></div>
+        </div>
+
+        <!-- Konten Dinamis Materi / Kuis Mini -->
+        <div id="materi-content-area" class="min-h-[320px]">
+          <!-- Diisi via JavaScript -->
+        </div>
+
+        <!-- Navigasi Slide Materi -->
+        <div class="flex items-center justify-between gap-4 mt-8 pt-4 border-t-4 border-slate-100">
+          <button onclick="prevMateri()" id="btn-materi-prev" class="btn-3d btn-yellow px-5 py-3 text-base sm:text-lg flex items-center gap-2">
+            <span>⬅️</span> PREVIOUS
+          </button>
+          <div class="hidden sm:flex gap-1.5" id="materi-dots"></div>
+          <button onclick="nextMateri()" id="btn-materi-next" class="btn-3d btn-green px-6 py-3 text-base sm:text-lg flex items-center gap-2">
+            <span>NEXT</span> <span>➡️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MENU SIMULASI BELANJA ==================== -->
+    <section id="page-simulasi" class="hidden page-enter">
+      <div class="card-3d p-5 sm:p-7 mb-5 bg-gradient-to-r from-sky-500 to-cyan-500 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="text-4xl sm:text-5xl">🛒</span>
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">SIMULASI BELANJA DI PASAR PINTAR</h2>
+            <p class="text-xs sm:text-sm font-semibold text-sky-100">
+              Pilih barang belanjaanmu, hitung totalnya, lalu bayar dengan uang rupiah yang pas atau cukup!
+            </p>
+          </div>
+        </div>
+        <button onclick="speakText('Ayo pilih barang yang kamu butuhkan di rak toko, lalu bayar di kasir menggunakan uang rupiah!')" class="btn-3d btn-yellow px-4 py-2 text-sm whitespace-nowrap">
+          🔊 Petunjuk Siti
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Rak Barang Toko (Kiri) -->
+        <div class="lg:col-span-7 card-3d p-5">
+          <h3 class="font-display text-xl font-bold text-sky-800 mb-4 flex items-center gap-2">
+            <span>🏪</span> Rak Barang Toko Pasar Pintar
+          </h3>
+          <div id="simulasi-products-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <!-- Barang di-render via JS -->
+          </div>
+        </div>
+
+        <!-- Keranjang & Kasir Pembayaran (Kanan) -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <!-- Keranjang Belanja -->
+          <div class="card-3d p-5 border-4 border-emerald-200">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display text-xl font-bold text-emerald-800 flex items-center gap-2">
+                <span>🧺</span> Keranjang Belanjaku
+              </h3>
+              <button onclick="resetSimulasi()" class="text-xs font-bold bg-rose-100 text-rose-700 px-3 py-1 rounded-full hover:bg-rose-200">
+                🔄 Kosongkan
+              </button>
+            </div>
+
+            <div id="simulasi-cart-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+              <p class="text-center text-slate-400 font-bold py-6 text-sm">Keranjang masih kosong. Klik barang di rak untuk membeli!</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t-2 border-dashed border-emerald-300 flex items-center justify-between">
+              <span class="font-display font-bold text-lg text-slate-700">Total Belanja:</span>
+              <span id="simulasi-total-text" class="font-display font-extrabold text-2xl text-emerald-700">Rp0</span>
+            </div>
+          </div>
+
+          <!-- Kasir Pembayaran -->
+          <div class="card-3d p-5 border-4 border-amber-200 bg-amber-50/40">
+            <h3 class="font-display text-xl font-bold text-amber-900 mb-2 flex items-center gap-2">
+              <span>💵</span> Pilih Uang Pembayaranmu
+            </h3>
+            <p class="text-xs font-bold text-slate-600 mb-3">Klik pecahan uang di bawah untuk menambah uang yang kamu bayarkan:</p>
+
+            <!-- Pilihan Nominal Uang -->
+            <div class="grid grid-cols-3 gap-2 mb-4">
+              <button onclick="addSimulasiPayment(1000)" class="btn-3d btn-yellow py-2 text-xs sm:text-sm font-bold">+ Rp1.000</button>
+              <button onclick="addSimulasiPayment(2000)" class="btn-3d btn-yellow py-2 text-xs sm:text-sm font-bold">+ Rp2.000</button>
+              <button onclick="addSimulasiPayment(5000)" class="btn-3d btn-yellow py-2 text-xs sm:text-sm font-bold">+ Rp5.000</button>
+              <button onclick="addSimulasiPayment(10000)" class="btn-3d btn-green py-2 text-xs sm:text-sm font-bold">+ Rp10.000</button>
+              <button onclick="addSimulasiPayment(20000)" class="btn-3d btn-green py-2 text-xs sm:text-sm font-bold">+ Rp20.000</button>
+              <button onclick="resetPaymentOnly()" class="btn-3d bg-slate-200 text-slate-700 py-2 text-xs sm:text-sm font-bold">Ulang Uang</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border-2 border-amber-300 space-y-1.5 mb-4">
+              <div class="flex justify-between text-sm font-bold">
+                <span class="text-slate-600">Uang Dibayarkan:</span>
+                <span id="simulasi-paid-text" class="text-sky-700 font-extrabold">Rp0</span>
+              </div>
+              <div class="flex justify-between text-sm font-bold">
+                <span class="text-slate-600">Kembalian:</span>
+                <span id="simulasi-change-text" class="text-emerald-700 font-extrabold">Rp0</span>
+              </div>
+              <div id="simulasi-status-msg" class="text-xs font-bold text-center pt-1 text-amber-700">
+                Pilih barang dan uang pembayaranmu!
+              </div>
+            </div>
+
+            <button onclick="checkoutSimulasi()" class="btn-3d btn-orange w-full py-3 text-lg font-bold">
+              🧾 BAYAR & CETAK STRUK
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Struk Belanja Modal / Area -->
+      <div id="simulasi-receipt-box" class="hidden mt-6 max-w-md mx-auto card-3d p-6 border-4 border-emerald-400 bg-white">
+        <div class="text-center border-b-2 border-dashed border-slate-300 pb-3 mb-3">
+          <div class="text-3xl">🧾</div>
+          <h4 class="font-display font-bold text-xl text-emerald-800">STRUK PASAR PINTAR</h4>
+          <p class="text-xs font-bold text-slate-500">SDN 1 Bulok • Pembeli Cerdas</p>
+        </div>
+        <div id="receipt-items" class="text-sm space-y-1.5 border-b-2 border-dashed border-slate-300 pb-3 mb-3 font-semibold"></div>
+        <div id="receipt-summary" class="text-sm space-y-1 font-bold"></div>
+        <div class="mt-4 bg-emerald-50 p-3 rounded-2xl border border-emerald-200 text-center">
+          <p class="text-xs sm:text-sm font-bold text-emerald-800">
+            🌟 Hebat sekali! Kamu berhasil menghitung belanja dan kembalian dengan tepat!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. MENU PRAKTIKUM (DETEKTIF UANG) ==================== -->
+    <section id="page-praktikum" class="hidden page-enter">
+      <div class="card-3d p-5 sm:p-7 mb-6 bg-gradient-to-r from-amber-400 to-orange-500 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <span class="text-4xl sm:text-5xl bg-white/20 p-3 rounded-2xl">🕵️‍♂️</span>
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">PRAKTIKUM: DETEKTIF UANG</h2>
+            <p class="text-xs sm:text-sm font-bold text-amber-50">
+              Ayo selesaikan 5 misi detektif untuk mengenal, mengelompokkan, dan menyusun pecahan uang rupiah!
+            </p>
+          </div>
+        </div>
+        <div class="bg-white/25 px-4 py-2 rounded-2xl font-display font-bold text-sm">
+          Misi: <span id="praktikum-step-label">1 / 5</span>
+        </div>
+      </div>
+
+      <!-- Navigasi Tab 5 Langkah Praktikum -->
+      <div class="grid grid-cols-5 gap-2 mb-6">
+        <button onclick="setPraktikumStep(0)" id="ptab-0" class="btn-3d btn-blue py-2.5 text-xs sm:text-sm">1. Amati</button>
+        <button onclick="setPraktikumStep(1)" id="ptab-1" class="btn-3d bg-white text-slate-700 py-2.5 text-xs sm:text-sm">2. Nilai</button>
+        <button onclick="setPraktikumStep(2)" id="ptab-2" class="btn-3d bg-white text-slate-700 py-2.5 text-xs sm:text-sm">3. Kelompok</button>
+        <button onclick="setPraktikumStep(3)" id="ptab-3" class="btn-3d bg-white text-slate-700 py-2.5 text-xs sm:text-sm">4. Susun</button>
+        <button onclick="setPraktikumStep(4)" id="ptab-4" class="btn-3d bg-white text-slate-700 py-2.5 text-xs sm:text-sm">5. Hitung</button>
+      </div>
+
+      <div id="praktikum-stage" class="card-3d p-5 sm:p-8 min-h-[340px]">
+        <!-- Diisi oleh JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 6. MENU GAME (3 PERMAINAN EDUKATIF) ==================== -->
+    <section id="page-game" class="hidden page-enter">
+      <!-- Pilihan 3 Game -->
+      <div class="card-3d p-5 sm:p-6 mb-6 bg-gradient-to-r from-orange-500 to-amber-500 text-white">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">🎮 ARENA BERMAIN PASAR PINTAR</h2>
+            <p class="text-xs sm:text-sm font-bold text-amber-100">Pilih permainan favoritmu dan kumpulkan bintang sebanyak-banyaknya!</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="selectGame(1)" id="gtab-1" class="btn-3d btn-green px-4 py-2 text-xs sm:text-sm">1. Tebak Nilai Uang</button>
+            <button onclick="selectGame(2)" id="gtab-2" class="btn-3d bg-white text-slate-800 px-4 py-2 text-xs sm:text-sm">2. Pasangkan Harga</button>
+            <button onclick="selectGame(3)" id="gtab-3" class="btn-3d bg-white text-slate-800 px-4 py-2 text-xs sm:text-sm">3. Pembeli Cerdas</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Game Aktif -->
+      <div id="game-container" class="card-3d p-5 sm:p-8 min-h-[380px]">
+        <!-- Diisi JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 7. MENU LKPD ==================== -->
+    <section id="page-lkpd" class="hidden page-enter">
+      <div id="lkpd-printable" class="card-3d p-5 sm:p-8 bg-white">
+        <!-- Kop LKPD -->
+        <div class="border-b-4 border-teal-500 pb-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <span class="bg-teal-100 text-teal-800 font-bold text-xs px-3 py-1 rounded-full">IPAS KELAS 3 SD • SDN 1 BULOK</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-teal-800 mt-1">LEMBAR KERJA PESERTA DIDIK (LKPD)</h2>
+            <p class="text-sm font-bold text-slate-600">Materi: Bijak dalam Berbelanja (Mengenal Uang)</p>
+          </div>
+          <div class="no-print flex gap-2">
+            <button onclick="speakText('Ayo isi identitasmu terlebih dahulu, lalu kerjakan 10 aktivitas LKPD dengan teliti!')" class="btn-3d btn-orange px-3.5 py-2 text-xs sm:text-sm">
+              🔊 Petunjuk
+            </button>
+          </div>
+        </div>
+
+        <!-- Identitas Siswa -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-teal-50 p-4 rounded-2xl border-2 border-teal-200 mb-6">
+          <div>
+            <label class="block text-xs font-extrabold text-teal-900 mb-1">NAMA SISWA:</label>
+            <input id="lkpd-name" type="text" class="w-full px-3 py-2 rounded-xl border-2 border-teal-300 font-bold text-sm bg-white" placeholder="Nama lengkap...">
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-teal-900 mb-1">KELAS:</label>
+            <input id="lkpd-class" type="text" value="III (Tiga)" class="w-full px-3 py-2 rounded-xl border-2 border-teal-300 font-bold text-sm bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-teal-900 mb-1">TANGGAL:</label>
+            <input id="lkpd-date" type="date" class="w-full px-3 py-2 rounded-xl border-2 border-teal-300 font-bold text-sm bg-white">
+          </div>
+        </div>
+
+        <!-- 10 Aktivitas LKPD -->
+        <div id="lkpd-activities" class="space-y-5">
+          <!-- Di-render via JS -->
+        </div>
+
+        <!-- Hasil Pemeriksaan LKPD -->
+        <div id="lkpd-result-banner" class="hidden mt-6 p-5 rounded-3xl bg-gradient-to-r from-emerald-100 to-teal-100 border-4 border-emerald-400 text-center">
+          <h3 class="font-display text-2xl font-bold text-emerald-900" id="lkpd-score-title">Hasil Pemeriksaan LKPD</h3>
+          <p class="font-bold text-slate-700 mt-1" id="lkpd-score-desc"></p>
+        </div>
+
+        <!-- Tombol Aksi LKPD -->
+        <div class="no-print flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8 pt-5 border-t-4 border-slate-100">
+          <button onclick="checkLKPD()" class="btn-3d btn-green px-6 py-3 text-base sm:text-lg flex items-center gap-2">
+            <span>✅</span> PERIKSA JAWABAN
+          </button>
+          <button onclick="resetLKPD()" class="btn-3d btn-yellow px-6 py-3 text-base sm:text-lg flex items-center gap-2">
+            <span>🔄</span> ULANGI
+          </button>
+          <button onclick="window.print()" class="btn-3d btn-blue px-6 py-3 text-base sm:text-lg flex items-center gap-2">
+            <span>🖨️</span> CETAK LKPD
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. MENU EVALUASI ==================== -->
+    <section id="page-evaluasi" class="hidden page-enter">
+      <div class="card-3d p-5 sm:p-8" id="evaluasi-wrapper">
+        <!-- Di-render via JS (20 soal satu per satu + hasil & sertifikat) -->
+      </div>
+    </section>
+
+    <!-- ==================== 9. MENU PENGEMBANG ==================== -->
+    <section id="page-pengembang" class="hidden page-enter">
+      <div class="card-3d p-6 sm:p-10 max-w-3xl mx-auto bg-gradient-to-b from-indigo-50 via-white to-sky-50 border-4 border-indigo-200">
+        <div class="text-center mb-6">
+          <span class="bg-indigo-100 text-indigo-800 font-bold text-xs px-4 py-1.5 rounded-full">PROFIL PENGEMBANG MEDIA</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-indigo-900 mt-2">TENTANG PENGEMBANG</h2>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center gap-6 bg-white p-6 rounded-3xl border-4 border-indigo-100 shadow-sm">
+          <!-- Ilustrasi Avatar Guru -->
+          <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-gradient-to-br from-indigo-400 to-sky-400 flex items-center justify-center text-7xl shadow-md shrink-0">
+            👩‍🏫
+          </div>
+
+          <div class="space-y-2.5 text-center md:text-left w-full">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 border-b border-slate-100 pb-2">
+              <span class="font-bold text-slate-500 text-sm">Nama</span>
+              <span class="sm:col-span-2 font-display font-bold text-lg text-indigo-900">Rina Listyosari, S.Pd.</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 border-b border-slate-100 pb-2">
+              <span class="font-bold text-slate-500 text-sm">Jabatan</span>
+              <span class="sm:col-span-2 font-bold text-slate-800">Guru IPAS</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 border-b border-slate-100 pb-2">
+              <span class="font-bold text-slate-500 text-sm">Sekolah</span>
+              <span class="sm:col-span-2 font-bold text-emerald-700">SDN 1 Bulok</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 border-b border-slate-100 pb-2">
+              <span class="font-bold text-slate-500 text-sm">Media</span>
+              <span class="sm:col-span-2 font-bold text-orange-600">Petualangan di Pasar Pintar</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <span class="font-bold text-slate-500 text-sm">Materi / Subtopik</span>
+              <span class="sm:col-span-2 font-bold text-slate-800">Bijak dalam Berbelanja / Uang</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 bg-amber-50 border-3 border-amber-300 rounded-3xl p-5 text-center">
+          <p class="font-bold text-amber-950 text-sm sm:text-base leading-relaxed">
+            "Media ini dikembangkan sebagai sarana pembelajaran interaktif untuk membantu siswa memahami konsep uang dan membiasakan perilaku bijak dalam berbelanja."
+          </p>
+        </div>
+
+        <div class="text-center mt-6">
+          <button onclick="navigateTo('menu')" class="btn-3d btn-blue px-8 py-3 text-lg">
+            📋 Kembali ke Menu Utama
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. STATE APLIKASI & PENYIMPANAN SESI
+    ========================================================================= */
+    const state = {
+      studentName: sessionStorage.getItem('pasarPintar_name') || '',
+      currentPage: 'welcome',
+      history: ['welcome'],
+      stars: parseInt(sessionStorage.getItem('pasarPintar_stars') || '0', 10),
+      soundEnabled: true,
+      bgmPlaying: false,
+      masterVolume: 0.8,
+      materiIndex: 0,
+      cart: {},
+      paidAmount: 0,
+      praktikumStep: 0,
+      praktikumComposeTotal: 0,
+      praktikumComposeItems: [],
+      currentGame: 1,
+      evalIndex: 0,
+      evalAnswers: {},
+      evalSubmitted: false
+    };
+
+    /* =========================================================================
+       2. AUDIO ENGINE: TONE.JS (MUSIK LATAR & SFX) + WEB SPEECH API (NARASI)
+    ========================================================================= */
+    let bgmLoop = null;
+    let bgmSynth = null;
+
+    function initAudio() {
+      if (typeof Tone !== 'undefined' && Tone.context.state !== 'running') {
+        Tone.start().catch(() => {});
+      }
+    }
+
+    function playSFX(type) {
+      if (!state.soundEnabled || typeof Tone === 'undefined') return;
+      initAudio();
+      try {
+        const synth = new Tone.Synth({
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.01, decay: 0.15, sustain: 0.1, release: 0.2 }
+        }).toDestination();
+        synth.volume.value = Tone.gainToDb(state.masterVolume * 0.6);
+
+        const now = Tone.now();
+        if (type === 'click') {
+          synth.triggerAttackRelease('C5', '16n', now);
+        } else if (type === 'correct') {
+          synth.triggerAttackRelease('C5', '16n', now);
+          synth.triggerAttackRelease('E5', '16n', now + 0.1);
+          synth.triggerAttackRelease('G5', '8n', now + 0.2);
+        } else if (type === 'wrong') {
+          synth.triggerAttackRelease('E3', '8n', now);
+          synth.triggerAttackRelease('C3', '4n', now + 0.15);
+        } else if (type === 'star') {
+          synth.triggerAttackRelease('G5', '16n', now);
+          synth.triggerAttackRelease('B5', '16n', now + 0.08);
+          synth.triggerAttackRelease('D6', '16n', now + 0.16);
+          synth.triggerAttackRelease('G6', '4n', now + 0.24);
+        }
+      } catch (e) {}
+    }
+
+    function toggleBGM() {
+      initAudio();
+      const btn = document.getElementById('btn-bgm');
+      if (state.bgmPlaying) {
+        if (bgmLoop) bgmLoop.stop();
+        Tone.Transport.stop();
+        state.bgmPlaying = false;
+        btn.classList.remove('bg-amber-200');
+        btn.textContent = '🔇';
+      } else {
+        if (!bgmSynth) {
+          bgmSynth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'sine' },
+            envelope: { attack: 0.05, decay: 0.2, sustain: 0.2, release: 0.4 }
+          }).toDestination();
+        }
+        bgmSynth.volume.value = Tone.gainToDb(state.masterVolume * 0.22);
+
+        const melody = ['C4', 'E4', 'G4', 'E4', 'F4', 'A4', 'G4', 'E4', 'D4', 'F4', 'E4', 'C4'];
+        let step = 0;
+        if (!bgmLoop) {
+          bgmLoop = new Tone.Loop((time) => {
+            if (state.soundEnabled && state.bgmPlaying) {
+              bgmSynth.triggerAttackRelease(melody[step % melody.length], '8n', time);
+              step++;
+            }
+          }, '4n');
+        }
+        Tone.Transport.bpm.value = 115;
+        bgmLoop.start(0);
+        Tone.Transport.start();
+        state.bgmPlaying = true;
+        btn.classList.add('bg-amber-200');
+        btn.textContent = '🎵';
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const btn = document.getElementById('btn-sound');
+      btn.textContent = state.soundEnabled ? '🔊' : '🔈';
+      if (!state.soundEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function setMasterVolume(val) {
+      state.masterVolume = parseFloat(val);
+      if (bgmSynth && typeof Tone !== 'undefined') {
+        bgmSynth.volume.value = Tone.gainToDb(state.masterVolume * 0.22);
+      }
+    }
+
+    // Narasi Suara Bahasa Indonesia menggunakan Web Speech API
+    function speakText(text) {
+      if (!state.soundEnabled) return;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'id-ID';
+        utter.rate = 0.96;
+        utter.pitch = 1.12;
+        utter.volume = state.masterVolume;
+
+        const voices = window.speechSynthesis.getVoices();
+        const idVoice = voices.find(v => v.lang.includes('id') || v.lang.includes('ID'));
+        if (idVoice) utter.voice = idVoice;
+
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function playWelcomeAudio() {
+      playSFX('click');
+      if (!state.bgmPlaying) toggleBGM();
+      speakText("Halo teman-teman! Selamat datang di Pasar Pintar. Bersama Bimo dan Siti, kita akan belajar mengenal uang dan menjadi pembeli yang cerdas. Yuk, mulai petualangan kita!");
+    }
+
+    /* =========================================================================
+       3. FUNGSI PEMBANTU: FORMAT RUPIAH, BINTANG, MODAL, NAVIGASI
+    ========================================================================= */
+    function formatRupiah(num) {
+      return 'Rp' + Number(num).toLocaleString('id-ID');
+    }
+
+    function addStars(amount) {
+      state.stars += amount;
+      sessionStorage.setItem('pasarPintar_stars', state.stars);
+      const badge = document.getElementById('total-stars-badge');
+      if (badge) badge.textContent = state.stars;
+      playSFX('star');
+    }
+
+    function showModal(emoji, title, message) {
+      document.getElementById('modal-emoji').textContent = emoji;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      const modal = document.getElementById('custom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      playSFX('click');
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function startLearning() {
+      const input = document.getElementById('student-name-input').value.trim();
+      if (!input) {
+        speakText("Tuliskan nama panggilanmu dulu ya sebelum masuk ke Pasar Pintar!");
+        showModal('✏️', 'Siapa Namamu?', 'Tuliskan nama panggilanmu dulu pada kotak yang tersedia sebelum memulai petualangan!');
+        return;
+      }
+      state.studentName = input;
+      sessionStorage.setItem('pasarPintar_name', input);
+      updateStudentNameUI();
+      playSFX('star');
+      speakText(`Halo ${input}! Ayo kita mulai petualangan belajar di Pasar Pintar!`);
+      navigateTo('menu');
+    }
+
+    function updateStudentNameUI() {
+      const name = state.studentName || 'Teman Pintar';
+      document.getElementById('nav-student-name').textContent = name;
+      document.getElementById('menu-student-name').textContent = name;
+      const lkpdName = document.getElementById('lkpd-name');
+      if (lkpdName && !lkpdName.value) lkpdName.value = name;
+    }
+
+    function navigateTo(pageId, isBack = false) {
+      playSFX('click');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      const pages = ['welcome', 'menu', 'materi', 'simulasi', 'praktikum', 'game', 'lkpd', 'evaluasi', 'pengembang'];
+      pages.forEach(p => {
+        const el = document.getElementById('page-' + p);
+        if (el) el.classList.add('hidden');
+      });
+
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.remove('hidden');
+
+      // Sembunyikan navbar di halaman pembuka agar bersih, tampilkan di halaman lain
+      const navbar = document.getElementById('top-navbar');
+      if (pageId === 'welcome') {
+        navbar.classList.add('hidden');
+      } else {
+        navbar.classList.remove('hidden');
+      }
+
+      if (!isBack && state.currentPage !== pageId) {
+        state.history.push(pageId);
+      }
+      state.currentPage = pageId;
+      updateStudentNameUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Inisialisasi konten saat halaman dibuka
+      if (pageId === 'materi') renderMateri();
+      if (pageId === 'simulasi') renderSimulasiProducts();
+      if (pageId === 'praktikum') setPraktikumStep(state.praktikumStep);
+      if (pageId === 'game') selectGame(state.currentGame);
+      if (pageId === 'lkpd') initLKPD();
+      if (pageId === 'evaluasi') renderEvaluasi();
+    }
+
+    function goBack() {
+      if (state.history.length > 1) {
+        state.history.pop();
+        const prev = state.history[state.history.length - 1];
+        navigateTo(prev, true);
+      } else {
+        navigateTo('menu', true);
+      }
+    }
+
+    /* =========================================================================
+       4. KOMPONEN VISUAL ILUSTRASI UANG RUPIAH EDUKATIF
+    ========================================================================= */
+    function renderRupiahCard(nominal, size = 'md') {
+      const styles = {
+        100: { type: 'coin', bg: 'bg-gradient-to-br from-slate-200 to-slate-400', text: 'text-slate-800', label: 'Rp100' },
+        200: { type: 'coin', bg: 'bg-gradient-to-br from-slate-200 to-slate-400', text: 'text-slate-800', label: 'Rp200' },
+        500: { type: 'coin', bg: 'bg-gradient-to-br from-amber-200 to-amber-400', text: 'text-amber-950', label: 'Rp500' },
+        1000: { type: 'paper', bg: 'bg-gradient-to-r from-lime-200 via-emerald-100 to-teal-200', text: 'text-emerald-950', label: 'Rp1.000', colorName: 'Hijau Kekuningan' },
+        2000: { type: 'paper', bg: 'bg-gradient-to-r from-slate-300 via-gray-200 to-slate-300', text: 'text-slate-900', label: 'Rp2.000', colorName: 'Abu-abu' },
+        5000: { type: 'paper', bg: 'bg-gradient-to-r from-amber-300 via-orange-200 to-amber-300', text: 'text-amber-950', label: 'Rp5.000', colorName: 'Cokelat Kekuningan' },
+        10000: { type: 'paper', bg: 'bg-gradient-to-r from-purple-300 via-fuchsia-200 to-purple-300', text: 'text-purple-950', label: 'Rp10.000', colorName: 'Ungu' },
+        20000: { type: 'paper', bg: 'bg-gradient-to-r from-emerald-300 via-green-200 to-teal-300', text: 'text-emerald-950', label: 'Rp20.000', colorName: 'Hijau' },
+        50000: { type: 'paper', bg: 'bg-gradient-to-r from-sky-300 via-blue-200 to-indigo-300', text: 'text-blue-950', label: 'Rp50.000', colorName: 'Biru' },
+        100000: { type: 'paper', bg: 'bg-gradient-to-r from-rose-300 via-red-200 to-pink-300', text: 'text-rose-950', label: 'Rp100.000', colorName: 'Merah' }
+      };
+
+      const item = styles[nominal] || styles[1000];
+      if (item.type === 'coin') {
+        const dim = size === 'sm' ? 'w-16 h-16 text-xs' : 'w-24 h-24 text-base';
+        return `
+          <div class="rupiah-coin ${dim} ${item.bg} ${item.text} flex flex-col items-center justify-center font-display font-extrabold mx-auto select-none">
+            <span class="text-[10px] opacity-75">BI</span>
+            <span>${item.label}</span>
+            <span class="text-[9px] font-bold">LOGAM</span>
+          </div>
+        `;
+      } else {
+        const dim = size === 'sm' ? 'w-32 h-16 p-2 text-xs' : 'w-44 h-24 p-3 text-base';
+        return `
+          <div class="rupiah-paper ${dim} ${item.bg} ${item.text} flex flex-col justify-between font-display mx-auto select-none">
+            <div class="flex justify-between items-center text-[10px] font-extrabold opacity-80">
+              <span>BANK INDONESIA</span>
+              <span>🇮🇩</span>
+            </div>
+            <div class="text-center font-extrabold text-lg sm:text-xl tracking-tight">${item.label}</div>
+            <div class="flex justify-between items-center text-[9px] font-bold opacity-80">
+              <span>RUPIAH</span>
+              <span>Uang Kertas</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       5. DATA & LOGIKA MENU MATERI (7 TOPIK + KUIS MINI)
+    ========================================================================= */
+    const materiSlides = [
+      {
+        title: "1. Pengertian Uang",
+        narration: "Apa itu uang? Uang adalah alat pembayaran yang sah yang digunakan manusia untuk membeli barang atau membayar jasa dalam kehidupan sehari-hari.",
+        html: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div class="bg-emerald-50 p-6 rounded-3xl border-3 border-emerald-200">
+              <div class="text-5xl mb-3">💰🤝🛍️</div>
+              <h3 class="font-display text-xl font-bold text-emerald-900 mb-2">Apa itu Uang?</h3>
+              <p class="text-slate-700 font-semibold leading-relaxed text-base">
+                <strong>Uang</strong> adalah alat pembayaran yang sah untuk membeli barang atau membayar jasa.
+              </p>
+              <div class="mt-4 bg-white p-3.5 rounded-2xl border border-emerald-200 text-sm font-bold text-emerald-800">
+                💡 Contoh: Ketika kamu membeli buku tulis di koperasi sekolah, kamu menyerahkan uang kepada penjual dan mendapatkan buku tulis.
+              </div>
+            </div>
+            <div class="bg-sky-50 p-6 rounded-3xl border-3 border-sky-200 text-center">
+              <div class="text-6xl mb-3">👦💬</div>
+              <p class="font-display font-bold text-lg text-sky-900">Kata Bimo:</p>
+              <p class="text-slate-700 font-semibold mt-1">
+                "Mata uang resmi negara kita Indonesia adalah <strong>Rupiah</strong>, yang disingkat <strong>Rp</strong>!"
+              </p>
+              <div class="mt-4 flex justify-center gap-3">
+                ${renderRupiahCard(5000, 'sm')}
+                ${renderRupiahCard(500, 'sm')}
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "2. Fungsi Uang dalam Kehidupan Sehari-hari",
+        narration: "Uang memiliki beberapa fungsi penting. Pertama sebagai alat tukar untuk membeli barang. Kedua sebagai alat satuan hitung untuk mengetahui harga barang. Ketiga sebagai alat penabung untuk masa depan.",
+        html: `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-amber-50 p-5 rounded-3xl border-3 border-amber-200 text-center">
+              <div class="text-5xl mb-2">🔄</div>
+              <h4 class="font-display font-bold text-lg text-amber-900">1. Alat Tukar</h4>
+              <p class="text-sm font-semibold text-slate-700 mt-2">
+                Uang digunakan untuk menukar atau membeli barang kebutuhan seperti makanan, pakaian, dan alat tulis.
+              </p>
+            </div>
+            <div class="bg-sky-50 p-5 rounded-3xl border-3 border-sky-200 text-center">
+              <div class="text-5xl mb-2">🏷️</div>
+              <h4 class="font-display font-bold text-lg text-sky-900">2. Alat Satuan Hitung</h4>
+              <p class="text-sm font-semibold text-slate-700 mt-2">
+                Uang menunjukkan nilai atau harga suatu barang. Misalnya, harga 1 buah pensil adalah Rp2.000.
+              </p>
+            </div>
+            <div class="bg-emerald-50 p-5 rounded-3xl border-3 border-emerald-200 text-center">
+              <div class="text-5xl mb-2">🐷</div>
+              <h4 class="font-display font-bold text-lg text-emerald-900">3. Alat Penabung</h4>
+              <p class="text-sm font-semibold text-slate-700 mt-2">
+                Uang dapat disimpan di celengan atau bank untuk digunakan di masa depan saat diperlukan.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "3. Jenis Uang: Uang Kertas dan Uang Logam",
+        narration: "Berdasarkan bahan pembuatannya, uang kartal dibagi menjadi dua jenis, yaitu uang logam yang terbuat dari logam kuat, dan uang kertas yang terbuat dari kertas khusus yang tidak mudah robek.",
+        html: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-amber-50 p-5 rounded-3xl border-3 border-amber-300">
+              <h4 class="font-display text-xl font-bold text-amber-900 mb-2 text-center">🪙 Uang Logam</h4>
+              <p class="text-sm font-semibold text-slate-700 text-center mb-4">
+                Berbentuk bulat, terbuat dari logam (aluminium, nikel, atau kuningan), kuat dan tahan lama.
+              </p>
+              <div class="grid grid-cols-3 gap-2">
+                ${renderRupiahCard(100, 'sm')}
+                ${renderRupiahCard(200, 'sm')}
+                ${renderRupiahCard(500, 'sm')}
+              </div>
+            </div>
+            <div class="bg-emerald-50 p-5 rounded-3xl border-3 border-emerald-300">
+              <h4 class="font-display text-xl font-bold text-emerald-900 mb-2 text-center">💵 Uang Kertas</h4>
+              <p class="text-sm font-semibold text-slate-700 text-center mb-4">
+                Berbentuk persegi panjang, ringan dibawa, dan memiliki gambar pahlawan serta ciri keaslian.
+              </p>
+              <div class="grid grid-cols-2 gap-2">
+                ${renderRupiahCard(1000, 'sm')}
+                ${renderRupiahCard(2000, 'sm')}
+                ${renderRupiahCard(5000, 'sm')}
+                ${renderRupiahCard(10000, 'sm')}
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "4. Mengenal Nilai Mata Uang Rupiah",
+        narration: "Ayo perhatikan nilai nominal uang kertas rupiah! Ada seribu rupiah, dua ribu rupiah, lima ribu rupiah, sepuluh ribu rupiah, dua puluh ribu rupiah, lima puluh ribu rupiah, dan seratus ribu rupiah.",
+        html: `
+          <p class="text-center font-bold text-slate-700 mb-4">Perhatikan warna dan penulisan nilai nominal uang rupiah di bawah ini:</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+            ${[1000, 2000, 5000, 10000, 20000, 50000, 100000].map(nom => `
+              <div class="bg-slate-50 p-3 rounded-2xl border-2 border-slate-200 text-center">
+                ${renderRupiahCard(nom, 'sm')}
+                <div class="font-display font-bold text-sm text-sky-900 mt-2">${formatRupiah(nom)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `
+      },
+      {
+        title: "5. Cara Menggunakan Uang dengan Bijak",
+        narration: "Bagaimana cara menggunakan uang dengan bijak? Pertama, buatlah daftar belanja sebelum ke pasar. Kedua, belilah barang sesuai kebutuhan dan kemampuan uang kita. Ketiga, periksa kembali harga dan uang kembalian.",
+        html: `
+          <div class="bg-sky-50 p-6 rounded-3xl border-3 border-sky-200">
+            <h4 class="font-display text-xl font-bold text-sky-900 mb-4 text-center">🌟 4 Langkah Pembeli Cerdas & Bijak</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-white p-4 rounded-2xl border-2 border-sky-200 flex items-start gap-3">
+                <span class="text-3xl">📋</span>
+                <div>
+                  <h5 class="font-bold text-sky-900">1. Membuat Daftar Belanja</h5>
+                  <p class="text-xs sm:text-sm text-slate-600 font-semibold">Catat barang yang diperlukan agar tidak membeli barang yang tidak perlu.</p>
+                </div>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border-2 border-sky-200 flex items-start gap-3">
+                <span class="text-3xl">🎯</span>
+                <div>
+                  <h5 class="font-bold text-sky-900">2. Dahulukan Kebutuhan</h5>
+                  <p class="text-xs sm:text-sm text-slate-600 font-semibold">Beli barang yang paling penting terlebih dahulu daripada sekadar keinginan.</p>
+                </div>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border-2 border-sky-200 flex items-start gap-3">
+                <span class="text-3xl">🧮</span>
+                <div>
+                  <h5 class="font-bold text-sky-900">3. Sesuaikan dengan Anggaran</h5>
+                  <p class="text-xs sm:text-sm text-slate-600 font-semibold">Pastikan total harga barang tidak melebihi uang yang kita bawa.</p>
+                </div>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border-2 border-sky-200 flex items-start gap-3">
+                <span class="text-3xl">🔍</span>
+                <div>
+                  <h5 class="font-bold text-sky-900">4. Hitung Uang Kembalian</h5>
+                  <p class="text-xs sm:text-sm text-slate-600 font-semibold">Selalu hitung uang kembalian dengan teliti sebelum meninggalkan toko.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "6. Perbedaan Kebutuhan dan Keinginan",
+        narration: "Kebutuhan adalah segala sesuatu yang harus dipenuhi agar kita dapat hidup sehat dan belajar dengan baik, seperti makanan sehat dan buku sekolah. Sedangkan keinginan adalah sesuatu yang diinginkan namun jika tidak dipenuhi tidak mengganggu kehidupan kita, seperti mainan mahal.",
+        html: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-emerald-50 p-5 rounded-3xl border-4 border-emerald-300">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-3xl">✅</span>
+                <h4 class="font-display text-xl font-bold text-emerald-900">KEBUTUHAN (Harus Dipenuhi)</h4>
+              </div>
+              <p class="text-sm font-semibold text-slate-700 mb-3">
+                Barang yang sangat penting untuk kesehatan, keselamatan, dan sekolah kita.
+              </p>
+              <ul class="space-y-2 text-sm font-bold text-emerald-900 bg-white p-4 rounded-2xl">
+                <li>🍚 Makanan bergizi & air minum</li>
+                <li>📚 Buku tulis, pensil, dan seragam sekolah</li>
+                <li>👕 Pakaian yang bersih dan layak</li>
+              </ul>
+            </div>
+
+            <div class="bg-orange-50 p-5 rounded-3xl border-4 border-orange-300">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-3xl">🎈</span>
+                <h4 class="font-display text-xl font-bold text-orange-900">KEINGINAN (Bisa Ditunda)</h4>
+              </div>
+              <p class="text-sm font-semibold text-slate-700 mb-3">
+                Barang yang membuat kita senang, tetapi jika tidak dibeli kita tetap bisa hidup dan belajar dengan baik.
+              </p>
+              <ul class="space-y-2 text-sm font-bold text-orange-900 bg-white p-4 rounded-2xl">
+                <li>🎮 Mainan baru padahal mainan lama masih bagus</li>
+                <li>🍭 Jajan permen dan es krim berlebihan</li>
+                <li>👟 Sepatu baru padahal sepatu lama masih muat</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "7. Pentingnya Menabung dan Tidak Boros",
+        narration: "Menabung adalah menyisihkan sebagian uang saku kita untuk disimpan. Dengan rajin menabung dan tidak hidup boros, kita melatih sikap hemat dan memiliki simpanan untuk keperluan mendadak atau masa depan.",
+        html: `
+          <div class="bg-gradient-to-br from-amber-50 to-emerald-50 p-6 rounded-3xl border-3 border-amber-300 text-center">
+            <div class="text-6xl mb-3">🐷💰✨</div>
+            <h4 class="font-display text-2xl font-bold text-amber-900 mb-2">Rajin Menabung Pangkal Kaya!</h4>
+            <p class="text-slate-700 font-semibold max-w-2xl mx-auto leading-relaxed">
+              Sisihkan sebagian uang jajanmu setiap hari ke dalam celengan. Anak yang hemat tidak menghabiskan semua uangnya untuk jajan sembarangan.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 text-left">
+              <div class="bg-white p-3.5 rounded-2xl border-2 border-emerald-200 font-bold text-xs sm:text-sm text-emerald-900">
+                🌱 Melatih hidup hemat dan disiplin sejak kecil.
+              </div>
+              <div class="bg-white p-3.5 rounded-2xl border-2 border-emerald-200 font-bold text-xs sm:text-sm text-emerald-900">
+                🎒 Punya uang simpanan untuk membeli perlengkapan sekolah.
+              </div>
+              <div class="bg-white p-3.5 rounded-2xl border-2 border-emerald-200 font-bold text-xs sm:text-sm text-emerald-900">
+                🤝 Bisa membantu orang tua atau teman yang membutuhkan.
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "8. Kuis Mini Pemahaman Materi",
+        narration: "Selamat! Kamu sudah membaca semua materi. Sekarang, ayo jawab kuis mini dari Siti untuk menguji pemahamanmu!",
+        isQuiz: true
+      }
+    ];
+
+    let miniQuizAnswered = [false, false, false];
+
+    function renderMateri() {
+      const slide = materiSlides[state.materiIndex];
+      document.getElementById('materi-step-num').textContent = state.materiIndex + 1;
+      document.getElementById('materi-title').textContent = slide.title;
+      document.getElementById('materi-progress-bar').style.width = (((state.materiIndex + 1) / materiSlides.length) * 100) + '%';
+
+      // Dots indikator
+      const dotsEl = document.getElementById('materi-dots');
+      dotsEl.innerHTML = materiSlides.map((_, idx) => `
+        <button onclick="goToMateri(${idx})" class="w-3.5 h-3.5 rounded-full transition ${idx === state.materiIndex ? 'bg-emerald-500 scale-125' : 'bg-slate-300'}"></button>
+      `).join('');
+
+      document.getElementById('btn-materi-prev').disabled = state.materiIndex === 0;
+      document.getElementById('btn-materi-prev').style.opacity = state.materiIndex === 0 ? '0.4' : '1';
+
+      const nextBtn = document.getElementById('btn-materi-next');
+      if (state.materiIndex === materiSlides.length - 1) {
+        nextBtn.innerHTML = `<span>KE SIMULASI</span> <span>🛒</span>`;
+      } else {
+        nextBtn.innerHTML = `<span>NEXT</span> <span>➡️</span>`;
+      }
+
+      const contentArea = document.getElementById('materi-content-area');
+      if (!slide.isQuiz) {
+        contentArea.innerHTML = `<div class="page-enter">${slide.html}</div>`;
+      } else {
+        renderMiniQuiz(contentArea);
+      }
+    }
+
+    function renderMiniQuiz(container) {
+      const questions = [
+        {
+          q: "1. Apa nama mata uang resmi negara Indonesia?",
+          opts: ["Dollar", "Rupiah", "Ringgit"],
+          ans: 1,
+          fb: "Benar! Mata uang resmi negara Indonesia adalah Rupiah (Rp)."
+        },
+        {
+          q: "2. Manakah di bawah ini yang termasuk KEBUTUHAN siswa?",
+          opts: ["Buku tulis dan pensil", "Mainan robot mahal", "Permen warna-warni"],
+          ans: 0,
+          fb: "Tepat sekali! Buku tulis dan pensil adalah kebutuhan penting untuk belajar."
+        },
+        {
+          q: "3. Menyisihkan sebagian uang saku untuk disimpan disebut...",
+          opts: ["Berbelanja", "Boros", "Menabung"],
+          ans: 2,
+          fb: "Hebat! Menyisihkan uang saku untuk disimpan disebut menabung."
+        }
+      ];
+
+      container.innerHTML = `
+        <div class="space-y-4 page-enter">
+          <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-300 font-bold text-amber-900 text-sm">
+            👧 Siti: "Klik jawaban yang menurutmu paling tepat ya!"
+          </div>
+          ${questions.map((item, qIdx) => `
+            <div class="bg-slate-50 p-4 rounded-2xl border-2 border-slate-200">
+              <p class="font-display font-bold text-base sm:text-lg text-slate-800 mb-3">${item.q}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                ${item.opts.map((opt, oIdx) => `
+                  <button onclick="checkMiniQuiz(${qIdx}, ${oIdx}, ${item.ans}, '${item.fb}')" class="btn-3d bg-white border-2 border-sky-300 hover:bg-sky-50 py-2.5 px-3 text-sm font-bold text-slate-800">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              <div id="mq-fb-${qIdx}" class="mt-2 text-sm font-bold hidden"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function checkMiniQuiz(qIdx, chosen, correct, feedbackText) {
+      const fbEl = document.getElementById(`mq-fb-${qIdx}`);
+      fbEl.classList.remove('hidden');
+      if (chosen === correct) {
+        fbEl.className = "mt-2.5 p-2.5 rounded-xl bg-emerald-100 text-emerald-800 text-sm font-bold";
+        fbEl.textContent = "✅ " + feedbackText;
+        playSFX('correct');
+        speakText(feedbackText);
+        if (!miniQuizAnswered[qIdx]) {
+          miniQuizAnswered[qIdx] = true;
+          addStars(1);
+        }
+      } else {
+        fbEl.className = "mt-2.5 p-2.5 rounded-xl bg-rose-100 text-rose-800 text-sm font-bold";
+        fbEl.textContent = "❌ Belum tepat, coba pilih jawaban lainnya ya!";
+        playSFX('wrong');
+        speakText("Belum tepat, coba pilih jawaban lainnya ya!");
+      }
+    }
+
+    function readCurrentMateri() {
+      playSFX('click');
+      const slide = materiSlides[state.materiIndex];
+      speakText(slide.title + ". " + slide.narration);
+    }
+
+    function goToMateri(idx) {
+      playSFX('click');
+      state.materiIndex = idx;
+      renderMateri();
+    }
+
+    function prevMateri() {
+      if (state.materiIndex > 0) {
+        state.materiIndex--;
+        playSFX('click');
+        renderMateri();
+      }
+    }
+
+    function nextMateri() {
+      if (state.materiIndex < materiSlides.length - 1) {
+        state.materiIndex++;
+        playSFX('click');
+        renderMateri();
+      } else {
+        navigateTo('simulasi');
+      }
+    }
+
+    /* =========================================================================
+       6. MENU SIMULASI BELANJA VIRTUAL
+    ========================================================================= */
+    const storeProducts = [
+      { id: 'buku', name: 'Buku Tulis', price: 5000, emoji: '📓', cat: 'Kebutuhan' },
+      { id: 'pensil', name: 'Pensil', price: 2000, emoji: '✏️', cat: 'Kebutuhan' },
+      { id: 'penghapus', name: 'Penghapus', price: 1000, emoji: '🧼', cat: 'Kebutuhan' },
+      { id: 'penggaris', name: 'Penggaris', price: 3000, emoji: '📏', cat: 'Kebutuhan' },
+      { id: 'susu', name: 'Susu Kotak', price: 4000, emoji: '🥛', cat: 'Kebutuhan' },
+      { id: 'roti', name: 'Roti Gandum', price: 3000, emoji: '🍞', cat: 'Kebutuhan' },
+      { id: 'apel', name: 'Apel Segar', price: 2000, emoji: '🍎', cat: 'Kebutuhan' },
+      { id: 'pisang', name: 'Pisang Manis', price: 1000, emoji: '🍌', cat: 'Kebutuhan' }
+    ];
+
+    function renderSimulasiProducts() {
+      const grid = document.getElementById('simulasi-products-grid');
+      grid.innerHTML = storeProducts.map(prod => `
+        <button onclick="addToCart('${prod.id}')" class="card-3d p-3.5 text-center hover:scale-105 bg-gradient-to-b from-white to-sky-50 border-2 border-sky-200 flex flex-col items-center justify-between">
+          <div class="text-4xl sm:text-5xl mb-2">${prod.emoji}</div>
+          <div class="font-display font-bold text-sm sm:text-base text-slate-800">${prod.name}</div>
+          <div class="mt-1 bg-emerald-100 text-emerald-800 font-extrabold text-xs sm:text-sm px-2.5 py-1 rounded-full">
+            ${formatRupiah(prod.price)}
+          </div>
+          <span class="mt-2 text-[11px] font-bold text-sky-600">+ Tambah</span>
+        </button>
+      `).join('');
+      updateSimulasiUI();
+    }
+
+    function addToCart(prodId) {
+      playSFX('click');
+      state.cart[prodId] = (state.cart[prodId] || 0) + 1;
+      document.getElementById('simulasi-receipt-box').classList.add('hidden');
+      updateSimulasiUI();
+    }
+
+    function changeCartQty(prodId, delta) {
+      playSFX('click');
+      if (!state.cart[prodId]) return;
+      state.cart[prodId] += delta;
+      if (state.cart[prodId] <= 0) {
+        delete state.cart[prodId];
+      }
+      document.getElementById('simulasi-receipt-box').classList.add('hidden');
+      updateSimulasiUI();
+    }
+
+    function getCartTotal() {
+      let total = 0;
+      for (const [id, qty] of Object.entries(state.cart)) {
+        const prod = storeProducts.find(p => p.id === id);
+        if (prod) total += prod.price * qty;
+      }
+      return total;
+    }
+
+    function addSimulasiPayment(amount) {
+      playSFX('click');
+      state.paidAmount += amount;
+      updateSimulasiUI();
+    }
+
+    function resetPaymentOnly() {
+      playSFX('click');
+      state.paidAmount = 0;
+      updateSimulasiUI();
+    }
+
+    function resetSimulasi() {
+      playSFX('click');
+      state.cart = {};
+      state.paidAmount = 0;
+      document.getElementById('simulasi-receipt-box').classList.add('hidden');
+      updateSimulasiUI();
+    }
+
+    function updateSimulasiUI() {
+      const cartList = document.getElementById('simulasi-cart-list');
+      const entries = Object.entries(state.cart);
+
+      if (entries.length === 0) {
+        cartList.innerHTML = `<p class="text-center text-slate-400 font-bold py-6 text-sm">Keranjang masih kosong. Klik barang di rak untuk membeli!</p>`;
+      } else {
+        cartList.innerHTML = entries.map(([id, qty]) => {
+          const prod = storeProducts.find(p => p.id === id);
+          return `
+            <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">${prod.emoji}</span>
+                <div>
+                  <div class="font-bold text-sm text-slate-800">${prod.name}</div>
+                  <div class="text-xs font-bold text-emerald-700">${formatRupiah(prod.price)} x ${qty} = ${formatRupiah(prod.price * qty)}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="changeCartQty('${id}', -1)" class="w-7 h-7 rounded-xl bg-rose-100 text-rose-700 font-extrabold hover:bg-rose-200">-</button>
+                <span class="font-bold text-sm w-5 text-center">${qty}</span>
+                <button onclick="changeCartQty('${id}', 1)" class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold hover:bg-emerald-200">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const total = getCartTotal();
+      const paid = state.paidAmount;
+      const diff = paid - total;
+
+      document.getElementById('simulasi-total-text').textContent = formatRupiah(total);
+      document.getElementById('simulasi-paid-text').textContent = formatRupiah(paid);
+
+      const changeEl = document.getElementById('simulasi-change-text');
+      const statusEl = document.getElementById('simulasi-status-msg');
+
+      if (total === 0) {
+        changeEl.textContent = 'Rp0';
+        statusEl.textContent = 'Pilih barang di rak toko terlebih dahulu!';
+        statusEl.className = 'text-xs font-bold text-center pt-1 text-slate-500';
+      } else if (paid === 0) {
+        changeEl.textContent = 'Rp0';
+        statusEl.textContent = 'Klik tombol pecahan uang untuk membayar!';
+        statusEl.className = 'text-xs font-bold text-center pt-1 text-amber-700';
+      } else if (diff < 0) {
+        changeEl.textContent = 'Rp0';
+        statusEl.textContent = `⚠️ Uangmu masih kurang ${formatRupiah(Math.abs(diff))} lagi!`;
+        statusEl.className = 'text-xs font-extrabold text-center pt-1 text-rose-600';
+      } else if (diff === 0) {
+        changeEl.textContent = 'Rp0 (Uang Pas!)';
+        statusEl.textContent = '✅ Uangmu pas! Siap cetak struk belanja.';
+        statusEl.className = 'text-xs font-extrabold text-center pt-1 text-emerald-700';
+      } else {
+        changeEl.textContent = formatRupiah(diff);
+        statusEl.textContent = `✅ Uang cukup! Kembalianmu ${formatRupiah(diff)}.`;
+        statusEl.className = 'text-xs font-extrabold text-center pt-1 text-emerald-700';
+      }
+    }
+
+    function checkoutSimulasi() {
+      const total = getCartTotal();
+      if (total === 0) {
+        playSFX('wrong');
+        showModal('🛒', 'Keranjang Kosong', 'Pilih barang belanjaanmu dulu di rak toko ya!');
+        return;
+      }
+      if (state.paidAmount < total) {
+        playSFX('wrong');
+        const kurang = total - state.paidAmount;
+        speakText(`Maaf, uang pembayaranmu masih kurang ${formatRupiah(kurang)}. Tambahkan uang lagi ya!`);
+        showModal('💸', 'Uang Belum Cukup', `Total belanjamu ${formatRupiah(total)}, sedangkan uangmu baru ${formatRupiah(state.paidAmount)}. Masih kurang ${formatRupiah(kurang)}!`);
+        return;
+      }
+
+      const change = state.paidAmount - total;
+      const receiptItems = document.getElementById('receipt-items');
+      receiptItems.innerHTML = Object.entries(state.cart).map(([id, qty]) => {
+        const prod = storeProducts.find(p => p.id === id);
+        return `<div class="flex justify-between"><span>${prod.emoji} ${prod.name} (${qty}x)</span><span>${formatRupiah(prod.price * qty)}</span></div>`;
+      }).join('');
+
+      document.getElementById('receipt-summary').innerHTML = `
+        <div class="flex justify-between text-slate-800"><span>Total Belanja:</span><span>${formatRupiah(total)}</span></div>
+        <div class="flex justify-between text-sky-700"><span>Uang Dibayar:</span><span>${formatRupiah(state.paidAmount)}</span></div>
+        <div class="flex justify-between text-emerald-700 text-base"><span>Kembalian:</span><span>${formatRupiah(change)}</span></div>
+      `;
+
+      const receiptBox = document.getElementById('simulasi-receipt-box');
+      receiptBox.classList.remove('hidden');
+      receiptBox.scrollIntoView({ behavior: 'smooth' });
+
+      addStars(2);
+      speakText(`Luar biasa ${state.studentName || 'teman pintar'}! Pembayaran berhasil. Total belanja ${formatRupiah(total)}, kembalianmu ${formatRupiah(change)}. Kamu pembeli yang cerdas!`);
+    }
+
+    /* =========================================================================
+       7. MENU PRAKTIKUM: DETEKTIF UANG (5 LANGKAH)
+    ========================================================================= */
+    function setPraktikumStep(step) {
+      playSFX('click');
+      state.praktikumStep = step;
+      document.getElementById('praktikum-step-label').textContent = `${step + 1} / 5`;
+
+      for (let i = 0; i < 5; i++) {
+        const tab = document.getElementById('ptab-' + i);
+        if (i === step) {
+          tab.className = 'btn-3d btn-blue py-2.5 text-xs sm:text-sm';
+        } else {
+          tab.className = 'btn-3d bg-white text-slate-700 py-2.5 text-xs sm:text-sm border border-slate-200';
+        }
+      }
+
+      const stage = document.getElementById('praktikum-stage');
+
+      if (step === 0) {
+        // Langkah 1: Mengamati
+        stage.innerHTML = `
+          <div class="page-enter">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-800 mb-2">Langkah 1: Mengamati Gambar Uang Kertas dan Logam</h3>
+            <p class="text-sm font-bold text-slate-600 mb-5">Amati perbedaan bentuk, warna, dan bahan uang logam serta uang kertas berikut ini!</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 text-center">
+                ${renderRupiahCard(200, 'sm')}
+                <p class="font-bold text-xs text-amber-900 mt-2">Uang Logam Rp200<br>(Bulat, warna perak)</p>
+              </div>
+              <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 text-center">
+                ${renderRupiahCard(500, 'sm')}
+                <p class="font-bold text-xs text-amber-900 mt-2">Uang Logam Rp500<br>(Bulat, warna keemasan)</p>
+              </div>
+              <div class="bg-emerald-50 p-4 rounded-2xl border-2 border-emerald-200 text-center">
+                ${renderRupiahCard(1000, 'sm')}
+                <p class="font-bold text-xs text-emerald-900 mt-2">Uang Kertas Rp1.000<br>(Persegi panjang, hijau muda)</p>
+              </div>
+              <div class="bg-slate-100 p-4 rounded-2xl border-2 border-slate-300 text-center">
+                ${renderRupiahCard(2000, 'sm')}
+                <p class="font-bold text-xs text-slate-800 mt-2">Uang Kertas Rp2.000<br>(Persegi panjang, abu-abu)</p>
+              </div>
+              <div class="bg-orange-50 p-4 rounded-2xl border-2 border-orange-200 text-center">
+                ${renderRupiahCard(5000, 'sm')}
+                <p class="font-bold text-xs text-orange-900 mt-2">Uang Kertas Rp5.000<br>(Persegi panjang, cokelat)</p>
+              </div>
+              <div class="bg-purple-50 p-4 rounded-2xl border-2 border-purple-200 text-center">
+                ${renderRupiahCard(10000, 'sm')}
+                <p class="font-bold text-xs text-purple-900 mt-2">Uang Kertas Rp10.000<br>(Persegi panjang, ungu)</p>
+              </div>
+            </div>
+            <div class="text-right mt-6">
+              <button onclick="setPraktikumStep(1)" class="btn-3d btn-green px-6 py-2.5 text-base">Lanjut Langkah 2 ➡️</button>
+            </div>
+          </div>
+        `;
+      } else if (step === 1) {
+        // Langkah 2: Mengidentifikasi nilai nominal
+        stage.innerHTML = `
+          <div class="page-enter text-center">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-800 mb-2">Langkah 2: Mengidentifikasi Nilai Nominal Uang</h3>
+            <p class="text-sm font-bold text-slate-600 mb-5">Perhatikan gambar uang di bawah. Berapa nilai nominalnya?</p>
+            <div class="max-w-xs mx-auto mb-5">${renderRupiahCard(20000, 'md')}</div>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="checkStep2(2000)" class="btn-3d btn-yellow px-6 py-3 text-base">Rp2.000</button>
+              <button onclick="checkStep2(20000)" class="btn-3d btn-yellow px-6 py-3 text-base">Rp20.000</button>
+              <button onclick="checkStep2(50000)" class="btn-3d btn-yellow px-6 py-3 text-base">Rp50.000</button>
+            </div>
+            <p id="pstep2-fb" class="mt-4 font-bold text-base"></p>
+          </div>
+        `;
+      } else if (step === 2) {
+        // Langkah 3: Mengelompokkan uang berdasarkan nominal
+        stage.innerHTML = `
+          <div class="page-enter">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-800 mb-2 text-center">Langkah 3: Mengelompokkan Uang Berdasarkan Nilai</h3>
+            <p class="text-sm font-bold text-slate-600 mb-5 text-center">Klik semua uang yang bernilai <strong>lebih kecil dari Rp5.000</strong>!</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
+              <button onclick="toggleGroupItem(this, true)" class="p-3 rounded-2xl border-3 border-slate-200 bg-slate-50">${renderRupiahCard(500, 'sm')}</button>
+              <button onclick="toggleGroupItem(this, false)" class="p-3 rounded-2xl border-3 border-slate-200 bg-slate-50">${renderRupiahCard(10000, 'sm')}</button>
+              <button onclick="toggleGroupItem(this, true)" class="p-3 rounded-2xl border-3 border-slate-200 bg-slate-50">${renderRupiahCard(2000, 'sm')}</button>
+              <button onclick="toggleGroupItem(this, false)" class="p-3 rounded-2xl border-3 border-slate-200 bg-slate-50">${renderRupiahCard(5000, 'sm')}</button>
+            </div>
+            <p id="pstep3-fb" class="mt-4 text-center font-bold text-base text-sky-800"></p>
+            <div class="text-right mt-6">
+              <button onclick="setPraktikumStep(3)" class="btn-3d btn-green px-6 py-2.5 text-base">Lanjut Langkah 4 ➡️</button>
+            </div>
+          </div>
+        `;
+      } else if (step === 3) {
+        // Langkah 4: Tantangan Interaktif Menyusun Pecahan Uang menjadi Rp10.000
+        state.praktikumComposeTotal = 0;
+        state.praktikumComposeItems = [];
+        stage.innerHTML = `
+          <div class="page-enter">
+            <div class="bg-amber-100 border-3 border-amber-400 rounded-2xl p-4 text-center mb-5">
+              <span class="text-xs font-extrabold bg-orange-500 text-white px-3 py-1 rounded-full">TANTANGAN DETEKTIF UANG</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-950 mt-1">
+                "Susunlah uang agar menjadi Rp10.000!"
+              </h3>
+              <p class="text-xs sm:text-sm font-bold text-amber-900">Klik pilihan pecahan uang di bawah ini untuk memasukkannya ke kotak susunan.</p>
+            </div>
+
+            <!-- Pilihan Pecahan -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+              <button onclick="addComposeCoin(1000)" class="btn-3d bg-emerald-50 border-2 border-emerald-300 p-2.5">${renderRupiahCard(1000, 'sm')}</button>
+              <button onclick="addComposeCoin(2000)" class="btn-3d bg-slate-100 border-2 border-slate-300 p-2.5">${renderRupiahCard(2000, 'sm')}</button>
+              <button onclick="addComposeCoin(5000)" class="btn-3d bg-amber-50 border-2 border-amber-300 p-2.5">${renderRupiahCard(5000, 'sm')}</button>
+              <button onclick="addComposeCoin(500)" class="btn-3d bg-yellow-50 border-2 border-yellow-300 p-2.5">${renderRupiahCard(500, 'sm')}</button>
+            </div>
+
+            <!-- Kotak Susunan Uang Siswa -->
+            <div class="bg-sky-50 border-3 border-dashed border-sky-400 rounded-3xl p-4 text-center">
+              <div class="font-display font-bold text-base text-sky-900 mb-2">
+                Uang yang Kamu Susun: <span id="compose-total-display" class="text-2xl text-emerald-700 font-extrabold">Rp0</span>
+              </div>
+              <div id="compose-pills" class="flex flex-wrap justify-center gap-2 min-h-[36px] mb-4">
+                <span class="text-xs text-slate-400 font-bold">Belum ada uang dipilih...</span>
+              </div>
+              <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="checkComposeChallenge()" class="btn-3d btn-green px-6 py-2.5 text-base">✅ Periksa Susunan</button>
+                <button onclick="setPraktikumStep(3)" class="btn-3d btn-yellow px-5 py-2.5 text-base">🔄 Ulangi</button>
+              </div>
+              <p id="compose-feedback" class="mt-3 font-bold text-sm sm:text-base"></p>
+            </div>
+          </div>
+        `;
+      } else if (step === 4) {
+        // Langkah 5: Menghitung jumlah seluruh uang
+        stage.innerHTML = `
+          <div class="page-enter text-center">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-800 mb-2">Langkah 5: Menghitung Jumlah Seluruh Uang</h3>
+            <p class="text-sm font-bold text-slate-600 mb-4">Bimo memiliki uang berikut di dalam dompetnya. Berapa jumlah seluruh uang Bimo?</p>
+            <div class="flex flex-wrap justify-center gap-3 bg-emerald-50 p-5 rounded-3xl border-2 border-emerald-200 max-w-2xl mx-auto mb-5">
+              ${renderRupiahCard(5000, 'sm')}
+              ${renderRupiahCard(2000, 'sm')}
+              ${renderRupiahCard(1000, 'sm')}
+              ${renderRupiahCard(500, 'sm')}
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="checkStep5(7500)" class="btn-3d btn-orange px-6 py-3 text-base">Rp7.500</button>
+              <button onclick="checkStep5(8500)" class="btn-3d btn-orange px-6 py-3 text-base">Rp8.500</button>
+              <button onclick="checkStep5(9500)" class="btn-3d btn-orange px-6 py-3 text-base">Rp9.500</button>
+            </div>
+            <p id="pstep5-fb" class="mt-4 font-bold text-base"></p>
+          </div>
+        `;
+      }
+    }
+
+    function checkStep2(val) {
+      const fb = document.getElementById('pstep2-fb');
+      if (val === 20000) {
+        fb.className = "mt-4 font-bold text-base text-emerald-700";
+        fb.textContent = "✅ Tepat! Itu adalah uang kertas Rp20.000 berwarna hijau. Ayo lanjut ke Langkah 3!";
+        addStars(1);
+        speakText("Tepat sekali! Itu adalah uang kertas dua puluh ribu rupiah.");
+      } else {
+        fb.className = "mt-4 font-bold text-base text-rose-600";
+        fb.textContent = "❌ Perhatikan lagi angka nol pada uang hijau tersebut ya!";
+        playSFX('wrong');
+      }
+    }
+
+    function toggleGroupItem(btn, isSmallerThan5000) {
+      const fb = document.getElementById('pstep3-fb');
+      if (isSmallerThan5000) {
+        btn.className = "p-3 rounded-2xl border-4 border-emerald-500 bg-emerald-100";
+        fb.textContent = "✅ Benar! Uang tersebut bernilai lebih kecil dari Rp5.000.";
+        playSFX('correct');
+      } else {
+        btn.className = "p-3 rounded-2xl border-4 border-rose-500 bg-rose-100";
+        fb.textContent = "❌ Uang ini bernilai Rp5.000 atau lebih besar. Cari yang lebih kecil dari Rp5.000!";
+        playSFX('wrong');
+      }
+    }
+
+    function addComposeCoin(val) {
+      playSFX('click');
+      state.praktikumComposeTotal += val;
+      state.praktikumComposeItems.push(val);
+      document.getElementById('compose-total-display').textContent = formatRupiah(state.praktikumComposeTotal);
+      document.getElementById('compose-pills').innerHTML = state.praktikumComposeItems.map(v => `
+        <span class="bg-white border-2 border-emerald-400 text-emerald-900 font-bold text-xs px-3 py-1 rounded-full shadow-sm">
+          +${formatRupiah(v)}
+        </span>
+      `).join('');
+    }
+
+    function checkComposeChallenge() {
+      const fb = document.getElementById('compose-feedback');
+      if (state.praktikumComposeTotal === 10000) {
+        fb.className = "mt-3 font-extrabold text-base text-emerald-700";
+        fb.textContent = "🎉 SELAMAT DETEKTIF! Susunan pecahan uangmu pas Rp10.000!";
+        addStars(2);
+        speakText("Selamat Detektif! Susunan pecahan uangmu tepat sepuluh ribu rupiah!");
+      } else if (state.praktikumComposeTotal < 10000) {
+        fb.className = "mt-3 font-bold text-sm text-amber-800";
+        fb.textContent = `⚠️ Jumlahnya baru ${formatRupiah(state.praktikumComposeTotal)}. Masih kurang ${formatRupiah(10000 - state.praktikumComposeTotal)} lagi!`;
+        playSFX('wrong');
+      } else {
+        fb.className = "mt-3 font-bold text-sm text-rose-600";
+        fb.textContent = `❌ Jumlahnya ${formatRupiah(state.praktikumComposeTotal)}, kelebihan dari Rp10.000. Klik Ulangi untuk mencoba lagi!`;
+        playSFX('wrong');
+      }
+    }
+
+    function checkStep5(val) {
+      const fb = document.getElementById('pstep5-fb');
+      if (val === 8500) {
+        fb.className = "mt-4 font-extrabold text-base text-emerald-700";
+        fb.textContent = "🏆 HEBAT! Rp5.000 + Rp2.000 + Rp1.000 + Rp500 = Rp8.500. Semua misi Detektif Uang selesai!";
+        addStars(2);
+        speakText("Hebat! Jumlah seluruh uang Bimo adalah delapan ribu lima ratus rupiah. Kamu lulus menjadi Detektif Uang!");
+      } else {
+        fb.className = "mt-4 font-bold text-base text-rose-600";
+        fb.textContent = "❌ Coba jumlahkan kembali satu per satu dari yang terbesar ya!";
+        playSFX('wrong');
+      }
+    }
+
+    /* =========================================================================
+       8. MENU GAME (3 PERMAINAN EDUKATIF LENGKAP)
+    ========================================================================= */
+    let g1Index = 0, g1Score = 0;
+    let g2SelectedProd = null, g2Matched = 0, g2Score = 0;
+    let g3Budget = 10000, g3Selected = [], g3Score = 0;
+
+    function selectGame(num) {
+      playSFX('click');
+      state.currentGame = num;
+      [1, 2, 3].forEach(n => {
+        const btn = document.getElementById('gtab-' + n);
+        btn.className = n === num
+          ? 'btn-3d btn-green px-4 py-2 text-xs sm:text-sm'
+          : 'btn-3d bg-white text-slate-800 px-4 py-2 text-xs sm:text-sm';
+      });
+
+      if (num === 1) startGame1();
+      if (num === 2) startGame2();
+      if (num === 3) startGame3();
+    }
+
+    // --- GAME 1: TEBAK NILAI UANG ---
+    const g1Questions = [
+      { nom: 5000, opts: [1000, 5000, 50000] },
+      { nom: 10000, opts: [10000, 20000, 100000] },
+      { nom: 500, opts: [100, 200, 500] },
+      { nom: 50000, opts: [5000, 20000, 50000] },
+      { nom: 2000, opts: [2000, 20000, 1000] }
+    ];
+
+    function startGame1() {
+      g1Index = 0;
+      g1Score = 0;
+      renderGame1();
+    }
+
+    function renderGame1() {
+      const box = document.getElementById('game-container');
+      if (g1Index >= g1Questions.length) {
+        addStars(3);
+        box.innerHTML = `
+          <div class="text-center py-6 page-enter">
+            <div class="text-6xl star-pop mb-3">⭐⭐⭐</div>
+            <h3 class="font-display text-3xl font-bold text-emerald-800">Permainan Selesai!</h3>
+            <p class="font-bold text-lg text-slate-700 mt-2">Skor Akhir Game Tebak Nilai Uang: <span class="text-orange-600 text-2xl">${g1Score} / 100</span></p>
+            <button onclick="startGame1()" class="btn-3d btn-orange px-7 py-3 text-lg mt-5">🔄 Main Lagi</button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = g1Questions[g1Index];
+      box.innerHTML = `
+        <div class="page-enter">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-4 pb-3 border-b-2 border-slate-100">
+            <span class="bg-amber-100 text-amber-900 font-bold text-xs px-3 py-1 rounded-full">
+              Petunjuk: Perhatikan gambar uang, lalu klik nominal yang benar!
+            </span>
+            <span class="font-display font-bold text-base text-emerald-700">Soal ${g1Index + 1}/5 • Skor: ${g1Score}</span>
+          </div>
+          <div class="my-6 text-center">
+            ${renderRupiahCard(q.nom, 'md')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto">
+            ${q.opts.map(opt => `
+              <button onclick="answerGame1(${opt})" class="btn-3d btn-blue py-3.5 text-lg font-bold">${formatRupiah(opt)}</button>
+            `).join('')}
+          </div>
+          <div id="g1-fb" class="text-center font-bold mt-4 text-base"></div>
+        </div>
+      `;
+    }
+
+    function answerGame1(chosen) {
+      const q = g1Questions[g1Index];
+      const fb = document.getElementById('g1-fb');
+      if (chosen === q.nom) {
+        g1Score += 20;
+        fb.className = "text-center font-extrabold mt-4 text-base text-emerald-700";
+        fb.textContent = "⭐ Benar sekali! +20 Poin!";
+        playSFX('correct');
+        setTimeout(() => { g1Index++; renderGame1(); }, 850);
+      } else {
+        fb.className = "text-center font-bold mt-4 text-base text-rose-600";
+        fb.textContent = "❌ Kurang tepat, coba perhatikan angkanya lagi!";
+        playSFX('wrong');
+      }
+    }
+
+    // --- GAME 2: PASANGKAN HARGA ---
+    const g2Pairs = [
+      { id: 'p1', name: '📓 Buku Tulis', price: 5000 },
+      { id: 'p2', name: '🥛 Susu Kotak', price: 4000 },
+      { id: 'p3', name: '✏️ Pensil', price: 2000 },
+      { id: 'p4', name: '🍌 Pisang', price: 1000 }
+    ];
+
+    function startGame2() {
+      g2SelectedProd = null;
+      g2Matched = 0;
+      g2Score = 0;
+      renderGame2();
+    }
+
+    function renderGame2() {
+      const box = document.getElementById('game-container');
+      const shuffledPrices = [2000, 5000, 1000, 4000];
+      box.innerHTML = `
+        <div class="page-enter">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-4 pb-3 border-b-2 border-slate-100">
+            <span class="bg-sky-100 text-sky-900 font-bold text-xs px-3 py-1 rounded-full">
+              Petunjuk: Klik gambar barang di sebelah kiri, lalu klik label harga yang sesuai di sebelah kanan!
+            </span>
+            <span class="font-display font-bold text-base text-emerald-700">Skor: <span id="g2-score-val">0</span></span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 sm:gap-8 max-w-2xl mx-auto my-5">
+            <div class="space-y-3">
+              <h4 class="font-display font-bold text-center text-sky-900">Barang Belanjaan</h4>
+              ${g2Pairs.map(item => `
+                <button id="g2-item-${item.id}" onclick="selectG2Item('${item.id}', ${item.price})" class="btn-3d bg-sky-50 border-2 border-sky-300 w-full py-3.5 px-3 text-base font-bold text-slate-800">
+                  ${item.name}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="space-y-3">
+              <h4 class="font-display font-bold text-center text-amber-900">Label Harga</h4>
+              ${shuffledPrices.map(price => `
+                <button id="g2-price-${price}" onclick="selectG2Price(${price})" class="btn-3d bg-amber-50 border-2 border-amber-300 w-full py-3.5 px-3 text-base font-bold text-amber-950">
+                  🏷️ ${formatRupiah(price)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div id="g2-fb" class="text-center font-bold text-base mt-3"></div>
+          <div class="text-center mt-4">
+            <button onclick="startGame2()" class="btn-3d btn-yellow px-5 py-2 text-sm">🔄 Ulangi Permainan</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectG2Item(id, price) {
+      playSFX('click');
+      g2SelectedProd = { id, price };
+      g2Pairs.forEach(p => {
+        const el = document.getElementById('g2-item-' + p.id);
+        if (el && !el.disabled) el.classList.remove('ring-4', 'ring-orange-400');
+      });
+      document.getElementById('g2-item-' + id).classList.add('ring-4', 'ring-orange-400');
+      document.getElementById('g2-fb').textContent = "Sekarang klik harga yang cocok di sebelah kanan!";
+    }
+
+    function selectG2Price(price) {
+      const fb = document.getElementById('g2-fb');
+      if (!g2SelectedProd) {
+        fb.textContent = "Klik barang di sebelah kiri dulu ya!";
+        return;
+      }
+      if (g2SelectedProd.price === price) {
+        playSFX('correct');
+        g2Score += 25;
+        g2Matched++;
+        document.getElementById('g2-score-val').textContent = g2Score;
+
+        const itemBtn = document.getElementById('g2-item-' + g2SelectedProd.id);
+        const priceBtn = document.getElementById('g2-price-' + price);
+        itemBtn.disabled = true;
+        priceBtn.disabled = true;
+        itemBtn.className = "w-full py-3.5 px-3 rounded-2xl bg-emerald-500 text-white font-bold opacity-85";
+        priceBtn.className = "w-full py-3.5 px-3 rounded-2xl bg-emerald-500 text-white font-bold opacity-85";
+
+        g2SelectedProd = null;
+        if (g2Matched === 4) {
+          addStars(3);
+          fb.innerHTML = `<span class="text-emerald-700 text-lg">⭐⭐⭐ Hebat! Semua harga berhasil dipasangkan!</span>`;
+        } else {
+          fb.textContent = "✅ Cocok! +25 Poin!";
+        }
+      } else {
+        playSFX('wrong');
+        fb.textContent = "❌ Harga belum cocok dengan barangnya. Coba lagi!";
+      }
+    }
+
+    // --- GAME 3: TANTANGAN PEMBELI CERDAS ---
+    const g3Catalog = [
+      { id: 'c1', name: '📓 Buku Tulis', price: 4000, isNeed: true },
+      { id: 'c2', name: '✏️ Pensil', price: 2000, isNeed: true },
+      { id: 'c3', name: '🥛 Susu Sehat', price: 3000, isNeed: true },
+      { id: 'c4', name: '🎮 Mainan Robot', price: 7000, isNeed: false },
+      { id: 'c5', name: '🍭 Permen Mahal', price: 5000, isNeed: false }
+    ];
+
+    function startGame3() {
+      g3Budget = 10000;
+      g3Selected = [];
+      renderGame3();
+    }
+
+    function renderGame3() {
+      const box = document.getElementById('game-container');
+      const spent = g3Selected.reduce((sum, id) => sum + g3Catalog.find(x => x.id === id).price, 0);
+
+      box.innerHTML = `
+        <div class="page-enter">
+          <div class="bg-emerald-50 border-3 border-emerald-300 rounded-2xl p-4 mb-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div>
+              <h3 class="font-display text-xl font-bold text-emerald-900">🧠 Tantangan Pembeli Cerdas</h3>
+              <p class="text-xs sm:text-sm font-bold text-slate-700">
+                Kamu diberi uang <strong>Rp10.000</strong>. Pilih barang yang merupakan <strong>KEBUTUHAN</strong> sekolah & kesehatan, dan jangan melebihi anggaran!
+              </p>
+            </div>
+            <div class="bg-white px-4 py-2 rounded-2xl border-2 border-emerald-400 text-center shrink-0">
+              <div class="text-xs font-bold text-slate-500">Total Dipilih:</div>
+              <div class="font-display font-extrabold text-xl ${spent > g3Budget ? 'text-rose-600' : 'text-emerald-700'}">${formatRupiah(spent)} / Rp10.000</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 my-4">
+            ${g3Catalog.map(item => {
+              const active = g3Selected.includes(item.id);
+              return `
+                <button onclick="toggleG3Item('${item.id}')" class="card-3d p-3.5 text-center border-3 ${active ? 'border-emerald-500 bg-emerald-100' : 'border-slate-200 bg-white'}">
+                  <div class="text-3xl mb-1">${item.name.split(' ')[0]}</div>
+                  <div class="font-bold text-xs sm:text-sm text-slate-800">${item.name.substring(2)}</div>
+                  <div class="font-extrabold text-xs text-sky-700 mt-1">${formatRupiah(item.price)}</div>
+                  <div class="mt-2 text-[11px] font-bold ${active ? 'text-emerald-700' : 'text-slate-400'}">${active ? '✅ Dipilih' : 'Klik Pilih'}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="flex justify-center gap-3 mt-5">
+            <button onclick="checkGame3()" class="btn-3d btn-green px-6 py-3 text-base">✅ Selesai Belanja</button>
+            <button onclick="startGame3()" class="btn-3d btn-yellow px-5 py-3 text-base">🔄 Ulangi</button>
+          </div>
+          <div id="g3-fb" class="mt-4 text-center font-bold text-base"></div>
+        </div>
+      `;
+    }
+
+    function toggleG3Item(id) {
+      playSFX('click');
+      if (g3Selected.includes(id)) {
+        g3Selected = g3Selected.filter(x => x !== id);
+      } else {
+        g3Selected.push(id);
+      }
+      renderGame3();
+    }
+
+    function checkGame3() {
+      const fb = document.getElementById('g3-fb');
+      if (g3Selected.length === 0) {
+        fb.className = "mt-4 text-center font-bold text-rose-600";
+        fb.textContent = "Pilih barang kebutuhanmu dulu ya!";
+        return;
+      }
+      const items = g3Selected.map(id => g3Catalog.find(x => x.id === id));
+      const spent = items.reduce((s, i) => s + i.price, 0);
+      const hasWant = items.some(i => !i.isNeed);
+
+      if (spent > 10000) {
+        playSFX('wrong');
+        fb.className = "mt-4 text-center font-bold text-rose-600";
+        fb.textContent = `❌ Total belanjamu ${formatRupiah(spent)}, melebihi uang Rp10.000! Kurangi barangnya ya.`;
+      } else if (hasWant) {
+        playSFX('wrong');
+        fb.className = "mt-4 text-center font-bold text-amber-800";
+        fb.textContent = "⚠️ Kamu masih memilih barang keinginan (Mainan/Permen). Pembeli cerdas mendahulukan kebutuhan!";
+      } else {
+        addStars(3);
+        fb.className = "mt-4 text-center font-extrabold text-emerald-700 text-lg";
+        fb.textContent = `⭐⭐⭐ SELAMAT! Kamu pembeli cerdas! Total belanja kebutuhan ${formatRupiah(spent)} dan masih ada sisa uang Rp${(10000 - spent).toLocaleString('id-ID')} untuk ditabung!`;
+        speakText("Selamat! Kamu adalah pembeli yang cerdas karena mendahulukan kebutuhan dan hemat!");
+      }
+    }
+
+    /* =========================================================================
+       9. MENU LKPD (10 AKTIVITAS LENGKAP)
+    ========================================================================= */
+    function initLKPD() {
+      const dateInput = document.getElementById('lkpd-date');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().split('T')[0];
+      }
+      updateStudentNameUI();
+
+      const container = document.getElementById('lkpd-activities');
+      if (container.innerHTML.trim() !== '') return;
+
+      container.innerHTML = `
+        <!-- Aktivitas 1 -->
+        <div class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50">
+          <p class="font-bold text-slate-800 mb-2">1. Tuliskan nama mata uang resmi negara Indonesia!</p>
+          <input id="lkpd-q1" type="text" placeholder="Ketik jawabanmu..." class="w-full sm:w-80 px-3 py-2 rounded-xl border-2 border-teal-300 font-bold text-sm">
+          <div id="lkpd-fb-1" class="text-xs font-bold mt-1"></div>
+        </div>
+
+        <!-- Aktivitas 2 -->
+        <div class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50">
+          <p class="font-bold text-slate-800 mb-2">2. Perhatikan gambar di samping! Jenis uang apakah ini?</p>
+          <div class="flex flex-wrap items-center gap-4">
+            ${renderRupiahCard(500, 'sm')}
+            <select id="lkpd-q2" class="px-3 py-2 rounded-xl border-2 border-teal-300 font-bold text-sm bg-white">
+              <option value="">-- Pilih Jenis Uang --</option>
+              <option value="logam">Uang Logam</option>
+              <option value="kertas">Uang Kertas</option>
+            </select>
+          </div>
+          <div id="lkpd-fb-2" class="text-xs font-bold mt-1"></div>
+        </div>
+
+        <!-- Aktivitas 3 -->
+        <div class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50">
+          <p class="font-bold text-slate-800 mb-2">3. Tuliskan nilai nominal uang kertas berwarna biru (lima puluh ribu rupiah) dalam angka!</p>
+          <input id="lkpd-q3" type="text" placeholder="Contoh: Rp50.000" class="w-full sm:w-80 px-3 py-2 rounded-xl border-2 border-teal-300 font-bold text-sm">
+          <div id="lkpd-fb-3" class="text-xs font-bold mt-1"></div>
+        </div>
+
+        <!-- Aktivitas 4 -->
+        <div class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50">
+          <p class="font-bold text-slate-800 mb-2">4. Kelompokkan! Pecahan Rp200 dan Rp500 termasuk kelompok uang...</p>
+          <select id="lkpd-q4" class="px-3 py-2 rounded-xl border-2 border-teal-300 font-bold text-sm bg-white">
+            <option value="">-- Pilih Kelompok --</option>
+            <option value="logam">Uang Logam</option>
+            <option value="kertas">Uang Kertas</option>
+          </select>
+          <div id="lkpd-fb-4" class="text-xs font-bold mt-1"></div>
+        </div>
+
+        <!-- Aktivitas 5 -->
+        <div class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50">
+          <p class="font-bold text-slate-800 mb-2">5. Hitunglah jumlah uang berikut: 1 lembar Rp5.000 + 1 lembar Rp2.000 = Rp ...</p>
+          <input id="lkpd-q5" type="number" placeholder="Tulis angkanya saja, misal 7000" class="w-full sm:w-80 px-3 py-2 rounded-xl border-2 border-teal-300 font-bold text-sm">
+          <div id="lkpd-fb-5" class="text-xs font-bold mt-1"></div>
+        </div>
+
+        <!-- Aktivitas 6 -->
+        <div class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50">
+          <p class="font-bold text-slate-800 mb-2">6. Menyusun pecahan uang: Berapa lembar uang Rp2.000 yang dibutuhkan agar menjadi Rp10.000?</p>
+          <input id="lkpd-q6" type="number" placeholder="Tulis jumlah lembar..." class="w-full sm:w-80 px-3 py-2 rounded-xl border-2 border-teal-300 font-bold text-sm">
+          <div id="lkpd-fb-6" class="text-xs font-bold mt-1"></div>
+        </div>
+
+        <!-- Aktivitas 7 -->
+        <div class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50">
+          <p class="font-bold text-slate-800 mb-2">7. Siti membeli Buku Tulis (Rp5.000) dan Penghapus (Rp1.000). Berapa total harga belanja Siti?</p>
+          <input id="lkpd-q7" type="number" placeholder="Tulis angkanya saja, misal 6000" class="w-full sm:w-80 px-3 py-2 rounded-xl border-2 border-teal-300 font-bold text-sm">
+          <div id="lkpd-fb-7" class="text-xs font-bold mt-1"></div>
+        </div>
+
+        <!-- Aktivitas 8 -->
+        <div class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50">
+          <p class="font-bold text-slate-800 mb-2">8. Bimo membayar belanjaan seharga Rp7.000 dengan uang Rp10.000. Berapa uang kembalian Bimo?</p>
+          <input id="lkpd-q8" type="number" placeholder="Tulis angkanya saja, misal 3000" class="w-full sm:w-80 px-3 py-2 rounded-xl border-2 border-teal-300 font-bold text-sm">
+          <div id="lkpd-fb-8" class="text-xs font-bold mt-1"></div>
+        </div>
+
+        <!-- Aktivitas 9 -->
+        <div class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50">
+          <p class="font-bold text-slate-800 mb-2">9. Membeli seragam sekolah dan alat tulis termasuk dalam kategori...</p>
+          <select id="lkpd-q9" class="px-3 py-2 rounded-xl border-2 border-teal-300 font-bold text-sm bg-white">
+            <option value="">-- Pilih Kategori --</option>
+            <option value="kebutuhan">Kebutuhan</option>
+            <option value="keinginan">Keinginan</option>
+          </select>
+          <div id="lkpd-fb-9" class="text-xs font-bold mt-1"></div>
+        </div>
+
+        <!-- Aktivitas 10 -->
+        <div class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50">
+          <p class="font-bold text-slate-800 mb-2">10. Tuliskan 1 contoh perilaku bijak dalam berbelanja yang pernah kamu lakukan!</p>
+          <textarea id="lkpd-q10" rows="2" placeholder="Contoh: Saya menabung sisa uang jajan dan hanya membeli alat tulis yang diperlukan..." class="w-full px-3 py-2 rounded-xl border-2 border-teal-300 font-bold text-sm"></textarea>
+          <div id="lkpd-fb-10" class="text-xs font-bold mt-1"></div>
+        </div>
+      `;
+    }
+
+    function checkLKPD() {
+      let score = 0;
+
+      const q1 = document.getElementById('lkpd-q1').value.trim().toLowerCase();
+      setLKPDFb(1, q1.includes('rupiah'), 'Benar! Mata uang kita adalah Rupiah.', 'Jawaban tepat: Rupiah.');
+      if (q1.includes('rupiah')) score += 10;
+
+      const q2 = document.getElementById('lkpd-q2').value;
+      setLKPDFb(2, q2 === 'logam', 'Benar! Itu uang logam.', 'Jawaban tepat: Uang Logam.');
+      if (q2 === 'logam') score += 10;
+
+      const q3 = document.getElementById('lkpd-q3').value.replace(/[^0-9]/g, '');
+      setLKPDFb(3, q3 === '50000', 'Tepat! Rp50.000.', 'Jawaban tepat: Rp50.000.');
+      if (q3 === '50000') score += 10;
+
+      const q4 = document.getElementById('lkpd-q4').value;
+      setLKPDFb(4, q4 === 'logam', 'Benar! Uang Logam.', 'Jawaban tepat: Uang Logam.');
+      if (q4 === 'logam') score += 10;
+
+      const q5 = document.getElementById('lkpd-q5').value.replace(/[^0-9]/g, '');
+      setLKPDFb(5, q5 === '7000', 'Benar! Rp7.000.', 'Jawaban tepat: 7000 (Rp7.000).');
+      if (q5 === '7000') score += 10;
+
+      const q6 = document.getElementById('lkpd-q6').value.trim();
+      setLKPDFb(6, q6 === '5', 'Tepat! 5 lembar Rp2.000 = Rp10.000.', 'Jawaban tepat: 5 lembar.');
+      if (q6 === '5') score += 10;
+
+      const q7 = document.getElementById('lkpd-q7').value.replace(/[^0-9]/g, '');
+      setLKPDFb(7, q7 === '6000', 'Benar! Rp5.000 + Rp1.000 = Rp6.000.', 'Jawaban tepat: 6000 (Rp6.000).');
+      if (q7 === '6000') score += 10;
+
+      const q8 = document.getElementById('lkpd-q8').value.replace(/[^0-9]/g, '');
+      setLKPDFb(8, q8 === '3000', 'Hebat! Rp10.000 - Rp7.000 = Rp3.000.', 'Jawaban tepat: 3000 (Rp3.000).');
+      if (q8 === '3000') score += 10;
+
+      const q9 = document.getElementById('lkpd-q9').value;
+      setLKPDFb(9, q9 === 'kebutuhan', 'Benar! Seragam dan alat tulis adalah kebutuhan.', 'Jawaban tepat: Kebutuhan.');
+      if (q9 === 'kebutuhan') score += 10;
+
+      const q10 = document.getElementById('lkpd-q10').value.trim();
+      setLKPDFb(10, q10.length >= 8, 'Bagus sekali! Sikap bijak yang hebat.', 'Tuliskan contoh sikap hemat/bijak berbelanja.');
+      if (q10.length >= 8) score += 10;
+
+      const banner = document.getElementById('lkpd-result-banner');
+      banner.classList.remove('hidden');
+      document.getElementById('lkpd-score-title').textContent = `Nilai LKPD Kamu: ${score} / 100 🌟`;
+      document.getElementById('lkpd-score-desc').textContent = score >= 80
+        ? 'Luar biasa! Kamu sudah memahami materi dengan sangat baik. Kamu boleh mencetak LKPD ini!'
+        : 'Terus semangat belajar ya! Perhatikan catatan perbaikan di setiap nomor.';
+
+      addStars(2);
+      speakText(`Nilai LKPD kamu adalah ${score}. Terus semangat belajar ya!`);
+    }
+
+    function setLKPDFb(num, isCorrect, okMsg, errMsg) {
+      const el = document.getElementById('lkpd-fb-' + num);
+      if (isCorrect) {
+        el.className = 'text-xs font-extrabold mt-1 text-emerald-700';
+        el.textContent = '✅ ' + okMsg;
+      } else {
+        el.className = 'text-xs font-extrabold mt-1 text-rose-600';
+        el.textContent = '❌ ' + errMsg;
+      }
+    }
+
+    function resetLKPD() {
+      playSFX('click');
+      for (let i = 1; i <= 10; i++) {
+        const input = document.getElementById('lkpd-q' + i);
+        if (input) input.value = '';
+        const fb = document.getElementById('lkpd-fb-' + i);
+        if (fb) fb.textContent = '';
+      }
+      document.getElementById('lkpd-result-banner').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       10. MENU EVALUASI (10 PG + 5 BENAR/SALAH + 5 ISIAN SINGKAT = 20 SOAL)
+    ========================================================================= */
+    const evalQuestions = [
+      // 10 Pilihan Ganda
+      { type: 'pg', q: 'Alat pembayaran yang sah digunakan dalam kegiatan jual beli adalah...', opts: ['Daun kering', 'Uang', 'Batu kerikil', 'Kertas koran'], ans: 'Uang', exp: 'Uang adalah alat pembayaran yang sah untuk membeli barang atau jasa.' },
+      { type: 'pg', q: 'Mata uang resmi negara Indonesia adalah...', opts: ['Ringgit', 'Dollar', 'Rupiah', 'Yen'], ans: 'Rupiah', exp: 'Mata uang resmi Indonesia adalah Rupiah (Rp).' },
+      { type: 'pg', q: 'Berikut ini yang merupakan fungsi utama uang adalah sebagai...', opts: ['Alat bermain', 'Alat tukar yang sah', 'Hiasan dinding', 'Mainan anak'], ans: 'Alat tukar yang sah', exp: 'Fungsi utama uang adalah sebagai alat tukar dalam jual beli.' },
+      { type: 'pg', q: 'Berdasarkan bahan pembuatannya, uang kartal terdiri dari uang kertas dan...', opts: ['Uang plastik', 'Uang logam', 'Uang kayu', 'Uang kain'], ans: 'Uang logam', exp: 'Dua jenis uang kartal yaitu uang kertas dan uang logam.' },
+      { type: 'pg', q: 'Uang kertas Indonesia yang berwarna ungu memiliki nilai nominal...', opts: ['Rp2.000', 'Rp5.000', 'Rp10.000', 'Rp50.000'], ans: 'Rp10.000', exp: 'Uang kertas berwarna ungu memiliki nilai nominal Rp10.000.' },
+      { type: 'pg', q: 'Siti memiliki 2 lembar uang Rp5.000. Jumlah seluruh uang Siti adalah...', opts: ['Rp5.000', 'Rp7.000', 'Rp10.000', 'Rp15.000'], ans: 'Rp10.000', exp: 'Rp5.000 + Rp5.000 = Rp10.000.' },
+      { type: 'pg', q: 'Bimo membeli Roti seharga Rp3.000 dan Susu seharga Rp4.000. Total belanja Bimo adalah...', opts: ['Rp6.000', 'Rp7.000', 'Rp8.000', 'Rp9.000'], ans: 'Rp7.000', exp: 'Rp3.000 + Rp4.000 = Rp7.000.' },
+      { type: 'pg', q: 'Ibu membayar belanjaan seharga Rp15.000 dengan uang Rp20.000. Uang kembalian Ibu adalah...', opts: ['Rp2.000', 'Rp5.000', 'Rp10.000', 'Rp15.000'], ans: 'Rp5.000', exp: 'Rp20.000 - Rp15.000 = Rp5.000.' },
+      { type: 'pg', q: 'Manakah yang termasuk contoh KEBUTUHAN pokok siswa sekolah?', opts: ['Buku pelajaran dan alat tulis', 'Mainan mobil remote', 'Es krim setiap jam', 'Kartu mainan mahal'], ans: 'Buku pelajaran dan alat tulis', exp: 'Buku dan alat tulis adalah kebutuhan penting siswa untuk belajar.' },
+      { type: 'pg', q: 'Sikap tidak menghambur-hamburkan uang untuk hal yang tidak perlu disebut...', opts: ['Boros', 'Hemat', 'Sombong', 'Malas'], ans: 'Hemat', exp: 'Hemat adalah perilaku bijak menggunakan uang sesuai kebutuhan.' },
+
+      // 5 Benar atau Salah
+      { type: 'bs', q: 'Uang logam Rp500 memiliki bentuk bulat dan terbuat dari bahan logam.', opts: ['Benar', 'Salah'], ans: 'Benar', exp: 'Benar! Pecahan Rp500 berbentuk bulat dan dibuat dari logam.' },
+      { type: 'bs', q: 'Membeli mainan baru padahal mainan lama masih bagus termasuk kebutuhan pokok.', opts: ['Benar', 'Salah'], ans: 'Salah', exp: 'Salah! Itu termasuk keinginan yang sebaiknya ditunda.' },
+      { type: 'bs', q: 'Sebelum pergi berbelanja ke pasar, sebaiknya kita membuat daftar belanja terlebih dahulu.', opts: ['Benar', 'Salah'], ans: 'Benar', exp: 'Benar! Daftar belanja membantu kita membeli barang yang diperlukan saja.' },
+      { type: 'bs', q: 'Jika harga barang Rp8.000 dan kita membayar Rp10.000, maka uang kembaliannya adalah Rp3.000.', opts: ['Benar', 'Salah'], ans: 'Salah', exp: 'Salah! Rp10.000 - Rp8.000 = Rp2.000, bukan Rp3.000.' },
+      { type: 'bs', q: 'Menyisihkan sebagian uang jajan di celengan melatih kita hidup hemat.', opts: ['Benar', 'Salah'], ans: 'Benar', exp: 'Benar! Rajin menabung melatih hidup hemat.' },
+
+      // 5 Isian Singkat
+      { type: 'isian', q: 'Singkatan penulisan mata uang Rupiah di depan angka adalah...', ans: 'rp', exp: 'Penulisan rupiah disingkat menjadi Rp (contoh: Rp5.000).' },
+      { type: 'isian', q: 'Uang kertas pecahan Rp2.000 berwarna...', ans: 'abu', exp: 'Uang kertas Rp2.000 berwarna dominan abu-abu.' },
+      { type: 'isian', q: 'Harga 1 buah Apel Rp2.000. Jika Bimo membeli 3 buah Apel, total harganya adalah Rp... (tulis angkanya saja)', ans: '6000', exp: '3 x Rp2.000 = Rp6.000.' },
+      { type: 'isian', q: 'Siti membawa uang Rp5.000 dan membeli Penggaris seharga Rp3.000. Sisa uang Siti adalah Rp... (tulis angkanya saja)', ans: '2000', exp: 'Rp5.000 - Rp3.000 = Rp2.000.' },
+      { type: 'isian', q: 'Kegiatan menyisihkan sebagian uang untuk disimpan di celengan atau bank disebut...', ans: 'menabung', exp: 'Menyisihkan uang untuk masa depan disebut menabung.' }
+    ];
+
+    function renderEvaluasi() {
+      const wrap = document.getElementById('evaluasi-wrapper');
+
+      if (state.evalSubmitted) {
+        renderEvaluasiResult(wrap);
+        return;
+      }
+
+      const idx = state.evalIndex;
+      const q = evalQuestions[idx];
+      const savedAns = state.evalAnswers[idx] || '';
+
+      let badgeType = 'PILIHAN GANDA (1-10)';
+      if (q.type === 'bs') badgeType = 'BENAR ATAU SALAH (11-15)';
+      if (q.type === 'isian') badgeType = 'ISIAN SINGKAT (16-20)';
+
+      let inputHTML = '';
+      if (q.type === 'pg' || q.type === 'bs') {
+        inputHTML = `
+          <div class="grid grid-cols-1 ${q.type === 'bs' ? 'sm:grid-cols-2' : 'sm:grid-cols-2'} gap-3 mt-4">
+            ${q.opts.map(opt => {
+              const selected = savedAns === opt;
+              return `
+                <button onclick="selectEvalOption('${opt}')" class="btn-3d p-4 text-left font-bold text-base border-3 ${selected ? 'bg-sky-500 text-white border-sky-700' : 'bg-sky-50 text-slate-800 border-sky-200 hover:bg-sky-100'}">
+                  ${selected ? '🔘' : '⚪'} ${opt}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        inputHTML = `
+          <div class="mt-4 max-w-md">
+            <input
+              id="eval-text-input"
+              type="text"
+              value="${savedAns}"
+              oninput="state.evalAnswers[${idx}] = this.value"
+              placeholder="Ketik jawaban singkatmu di sini..."
+              class="w-full px-4 py-3.5 rounded-2xl border-3 border-rose-300 bg-rose-50/40 font-bold text-lg text-slate-800 focus:outline-none focus:border-emerald-500"
+            />
+          </div>
+        `;
+      }
+
+      wrap.innerHTML = `
+        <div class="page-enter">
+          <div class="flex flex-wrap justify-between items-center gap-2 border-b-4 border-rose-100 pb-4 mb-5">
+            <div>
+              <span class="bg-rose-100 text-rose-800 font-bold text-xs px-3 py-1 rounded-full">${badgeType}</span>
+              <h2 class="font-display text-2xl font-bold text-rose-900 mt-1">EVALUASI AKHIR PEMBELAJARAN</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="speakText(evalQuestions[${idx}].q)" class="btn-3d btn-orange px-3.5 py-2 text-xs sm:text-sm">🔊 Bacakan Soal</button>
+              <span class="bg-sky-100 text-sky-900 font-display font-bold px-3.5 py-2 rounded-2xl text-sm">
+                Soal ${idx + 1} / 20
+              </span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden mb-6">
+            <div class="bg-gradient-to-r from-rose-400 to-amber-400 h-full transition-all" style="width: ${((idx + 1) / 20) * 100}%"></div>
+          </div>
+
+          <!-- Pertanyaan -->
+          <div class="bg-slate-50 p-5 sm:p-6 rounded-3xl border-2 border-slate-200 min-h-[220px]">
+            <p class="font-display text-lg sm:text-xl font-bold text-slate-800 leading-relaxed">
+              ${idx + 1}. ${q.q}
+            </p>
+            ${inputHTML}
+          </div>
+
+          <!-- Tombol Navigasi Soal -->
+          <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t-4 border-slate-100">
+            <button onclick="prevEval()" ${idx === 0 ? 'disabled style="opacity:0.4"' : ''} class="btn-3d btn-yellow px-5 py-3 text-base">
+              ⬅️ Sebelumnya
+            </button>
+
+            ${idx < 19 ? `
+              <button onclick="nextEval()" class="btn-3d btn-blue px-6 py-3 text-base">
+                Selanjutnya ➡️
+              </button>
+            ` : `
+              <button onclick="submitEvaluasi()" class="btn-3d btn-green px-7 py-3 text-base sm:text-lg">
+                🏆 SELESAI & LIHAT NILAI
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectEvalOption(opt) {
+      playSFX('click');
+      state.evalAnswers[state.evalIndex] = opt;
+      renderEvaluasi();
+    }
+
+    function prevEval() {
+      if (state.evalIndex > 0) {
+        playSFX('click');
+        state.evalIndex--;
+        renderEvaluasi();
+      }
+    }
+
+    function nextEval() {
+      if (state.evalIndex < evalQuestions.length - 1) {
+        playSFX('click');
+        state.evalIndex++;
+        renderEvaluasi();
+      }
+    }
+
+    function submitEvaluasi() {
+      state.evalSubmitted = true;
+      addStars(5);
+      renderEvaluasi();
+    }
+
+    function renderEvaluasiResult(wrap) {
+      let correctCount = 0;
+      const details = evalQuestions.map((q, i) => {
+        const userAns = (state.evalAnswers[i] || '').trim();
+        let isCorrect = false;
+        if (q.type === 'pg' || q.type === 'bs') {
+          isCorrect = userAns.toLowerCase() === q.ans.toLowerCase();
+        } else {
+          const cleanUser = userAns.toLowerCase().replace(/[^a-z0-9]/g, '');
+          isCorrect = cleanUser.includes(q.ans.toLowerCase());
+        }
+        if (isCorrect) correctCount++;
+        return { ...q, userAns: userAns || '(Tidak dijawab)', isCorrect };
+      });
+
+      const finalScore = Math.round((correctCount / evalQuestions.length) * 100);
+      let predikat = 'Perlu Bimbingan';
+      let badgeColor = 'bg-rose-100 text-rose-800 border-rose-300';
+      if (finalScore >= 90) {
+        predikat = 'Sangat Baik';
+        badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-400';
+      } else if (finalScore >= 80) {
+        predikat = 'Baik';
+        badgeColor = 'bg-sky-100 text-sky-800 border-sky-400';
+      } else if (finalScore >= 70) {
+        predikat = 'Cukup';
+        badgeColor = 'bg-amber-100 text-amber-800 border-amber-400';
+      }
+
+      speakText(`Selamat ${state.studentName || 'Sahabat Pintar'}! Nilai evaluasi akhirmu adalah ${finalScore} dengan predikat ${predikat}.`);
+
+      wrap.innerHTML = `
+        <div class="page-enter">
+          <!-- Sertifikat Penghargaan -->
+          <div class="bg-gradient-to-br from-amber-50 via-white to-emerald-50 border-8 border-double border-amber-400 rounded-3xl p-6 sm:p-8 text-center shadow-lg mb-8">
+            <div class="text-5xl mb-2">🏆🎓🌟</div>
+            <div class="font-display text-xs sm:text-sm font-bold tracking-widest text-amber-700 uppercase">Sertifikat Penghargaan Pasar Pintar</div>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-sky-900 mt-1">PEMBELI CERDAS SDN 1 BULOK</h2>
+            <p class="text-sm font-bold text-slate-600 mt-2">Diberikan kepada:</p>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-emerald-700 underline decoration-amber-400 my-2">
+              ${state.studentName || 'Siswa Kelas 3 SD'}
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-slate-700 max-w-lg mx-auto">
+              Telah menyelesaikan Evaluasi Pembelajaran IPAS Materi <strong>Bijak dalam Berbelanja: Mengenal Uang</strong> dengan hasil:
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 my-5">
+              <div class="bg-white px-6 py-3 rounded-2xl border-3 border-sky-300">
+                <div class="text-xs font-bold text-slate-500">NILAI AKHIR</div>
+                <div class="font-display text-3xl font-extrabold text-sky-800">${finalScore}</div>
+              </div>
+              <div class="px-6 py-3 rounded-2xl border-3 ${badgeColor}">
+                <div class="text-xs font-bold opacity-80">PREDIKAT</div>
+                <div class="font-display text-2xl font-extrabold">${predikat}</div>
+              </div>
+            </div>
+
+            <p class="text-xs font-bold text-slate-500">Guru IPAS: Rina Listyosari, S.Pd. • SDN 1 Bulok</p>
+          </div>
+
+          <!-- Pembahasan Jawaban -->
+          <div class="mb-6">
+            <h3 class="font-display text-xl font-bold text-slate-800 mb-3">📋 Pembahasan Jawaban (${correctCount} Benar dari 20 Soal)</h3>
+            <div class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+              ${details.map((d, i) => `
+                <div class="p-3.5 rounded-2xl border-2 ${d.isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}">
+                  <div class="font-bold text-sm text-slate-800">${i + 1}. ${d.q}</div>
+                  <div class="text-xs font-bold mt-1 ${d.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                    Jawabanmu: ${d.userAns} ${d.isCorrect ? '✅' : `❌ (Kunci: ${d.ans})`}
+                  </div>
+                  <div class="text-xs text-slate-600 font-semibold mt-0.5">💡 Pembahasan: ${d.exp}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="restartEvaluasi()" class="btn-3d btn-orange px-6 py-3 text-base">🔄 Ulangi Evaluasi</button>
+            <button onclick="navigateTo('menu')" class="btn-3d btn-blue px-6 py-3 text-base">📋 Kembali ke Menu</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function restartEvaluasi() {
+      playSFX('click');
+      state.evalIndex = 0;
+      state.evalAnswers = {};
+      state.evalSubmitted = false;
+      renderEvaluasi();
+    }
+
+    /* =========================================================================
+       11. INISIALISASI SAAT HALAMAN DIMUAT
+    ========================================================================= */
+    window.onload = function () {
+      if (state.studentName) {
+        document.getElementById('student-name-input').value = state.studentName;
+      }
+      document.getElementById('total-stars-badge').textContent = state.stars;
+
+      // Muat daftar suara Web Speech API
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    };
+  </script>
+</body>
+</html>
